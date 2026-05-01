@@ -151,7 +151,7 @@
     if (!pills.length) return;
     pills.forEach(function (pill) {
       pill.addEventListener("click", function () {
-        filterState.cat = pill.getAttribute("data-cat") || "all";
+        filterState.cat = pill.dataset.cat || "all";
         pills.forEach(function (p) { p.classList.remove("on"); });
         pill.classList.add("on");
         applyProductFilters();
@@ -160,13 +160,13 @@
   }
 
   function syncShopMakeUrl(make) {
-    if (document.body.getAttribute("data-page") !== "shop") return;
-    var next = make === "all" ? "shop.html" : "shop.html?make=" + encodeURIComponent(make);
+    if (document.body.dataset.page !== "shop") return;
+    let next = make === "all" ? "shop.html" : "shop.html?make=" + encodeURIComponent(make);
     try { history.replaceState(null, "", next); } catch (e) { /* file:// */ }
   }
 
   function setupMakeFilters() {
-    var chips    = document.querySelectorAll("[data-make-filter]");
+    let chips    = document.querySelectorAll("[data-make-filter]");
     var products = document.querySelectorAll(".product");
     if (!chips.length || !products.length) return;
     chips.forEach(function (chip) {
@@ -182,8 +182,8 @@
 
   /* ── Mobile nav ── */
   function setupMobileNav() {
-    var toggle = document.querySelector(".nav-toggle");
-    var nav    = document.getElementById("primary-nav");
+    let toggle = document.querySelector(".nav-toggle");
+    let nav    = document.getElementById("primary-nav");
     if (!toggle || !nav) return;
 
     function setOpen(open) {
@@ -215,13 +215,13 @@
 
   /* ── Shop: auto-generate all-brand make filter ── */
   function setupShopMakeChips() {
-    var root = document.getElementById("shop-make-grid");
+    let root = document.getElementById("shop-make-grid");
     if (!root) return;
 
-    var brands = Object.keys(BRAND_MODELS).sort(function (a, b) { return a.localeCompare(b); });
+    let brands = Object.keys(BRAND_MODELS).sort(function (a, b) { return a.localeCompare(b); });
 
     /* "All" chip */
-    var allBtn = document.createElement("button");
+    let allBtn = document.createElement("button");
     allBtn.type = "button";
     allBtn.className = "make-chip is-active";
     allBtn.setAttribute("data-make-filter", "all");
@@ -240,7 +240,7 @@
   }
 
   /* ── Per-brand service catalog (shown in mega menu right panel) ── */
-  var BRAND_SERVICES = {
+  let BRAND_SERVICES = {
     "BMW": [
       { cat: "Steering",    name: "M Sport Flat-Bottom Wheel", sub: "G20 / G22",              price: "$640",   href: "shop.html?cat=steering&make=bmw" },
       { cat: "Wheels",      name: "19\" M Performance Set",    sub: "G20 / G42 / G87",         price: "$2,800", href: "shop.html?cat=rims&make=bmw" },
@@ -275,19 +275,19 @@
 
   /* ── Nav mega-menu (Make / Model) ── */
   function setupNavMegaMenu() {
-    var btn    = document.getElementById("nav-makes-btn");
-    var mega   = document.getElementById("nav-mega");
-    var brandCol = document.getElementById("mega-brand-col");
-    var modelCol = document.getElementById("mega-model-col");
+    let btn    = document.getElementById("nav-makes-btn");
+    let mega   = document.getElementById("nav-mega");
+    let brandCol = document.getElementById("mega-brand-col");
+    let modelCol = document.getElementById("mega-model-col");
     if (!btn || !mega || !brandCol || !modelCol) return;
 
-    var brands = Object.keys(BRAND_MODELS).sort(function (a, b) {
+    let brands = Object.keys(BRAND_MODELS).sort(function (a, b) {
       return a.localeCompare(b);
     });
 
     /* Build brand list */
     brands.forEach(function (brand) {
-      var b = document.createElement("a");
+      let b = document.createElement("a");
       b.className = "mega-brand-btn";
       b.href = brandHref(brand);
       b.textContent = brand;
@@ -318,7 +318,7 @@
 
       if (services) {
         /* ── Stocked brand: show detailed service cards ── */
-        var grid = document.createElement("div");
+        let grid = document.createElement("div");
         grid.className = "mega-service-grid";
 
         services.forEach(function (svc) {

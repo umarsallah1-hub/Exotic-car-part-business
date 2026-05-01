@@ -2463,6 +2463,8 @@ body[data-page="studio"] .studio-canvas-wrap canvas {
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+(function () {
+'use strict';
 /* ═══════════════════════════════════════════════
    EURO PERFORMANCE HAUS — script.js v6
    Per-SKU hero (Unsplash) + unique alternates (Pexels)
@@ -2471,15 +2473,14 @@ body[data-page="studio"] .studio-canvas-wrap canvas {
    Build 2026-04-26: All catalog heroes use images/*.png (no Unsplash/Pexels watermarks). TORQ chat = thread + fixed composer.
    ═══════════════════════════════════════════════ */
 
-'use strict';
 window.VELOX_STEER_BUILD = '2026-04-27-no-studio-hero-clicks';
 
 /* Legacy helpers: Unsplash id → URL, Pexels id → URL (optional alternates in data). Catalog SKUs use images/*.png. */
-function P(id) {
+function unsplashUrl(id) {
   return 'https://images.unsplash.com/photo-' + id + '?w=880&auto=format&fit=crop&q=82';
 }
 
-function R(pexelsId) {
+function pexelsUrl(pexelsId) {
   return 'https://images.pexels.com/photos/' + pexelsId + '/pexels-photo-' + pexelsId + '.jpeg?auto=compress&cs=tinysrgb&w=880&fit=crop';
 }
 
@@ -2490,7 +2491,7 @@ function productPhotoUrls(p) {
     if (typeof x !== 'string' || !x) return;
     if (x.indexOf('http') === 0) out.push(x);
     else if (x.indexOf('images/') === 0 || /\.(png|jpe?g|webp|gif|svg)(\?|#|$)/i.test(x)) out.push(x);
-    else out.push(P(x));
+    else out.push(unsplashUrl(x));
   });
   return out;
 }
@@ -2615,9 +2616,11 @@ function changeQty(id, delta) {
   renderCartDrawer();
 }
 
-window.addToCart     = addToCart;
+window.addToCart      = addToCart;
 window.removeFromCart = removeFromCart;
-window.changeQty     = changeQty;
+window.changeQty      = changeQty;
+window.loadCart       = loadCart;
+window.showToast      = showToast;
 
 function updateCartBadge() {
   var count = cartCount();
@@ -2685,14 +2688,14 @@ function closeCart() {
 }
 
 /* ─── TOAST ───────────────────────────────────── */
-var _tt = null;
+var toastTimer = null;
 function showToast(msg) {
   var el = document.getElementById('toast');
   if (!el) return;
   el.textContent = msg;
   el.classList.add('show');
-  clearTimeout(_tt);
-  _tt = setTimeout(function(){ el.classList.remove('show'); }, 3000);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 3000);
 }
 
 /* ─── BADGE HTML ──────────────────────────────── */
@@ -2898,9 +2901,10 @@ function initMobileNav() {
 }
 
 /* ─── CART BINDINGS ───────────────────────────── */
+var _cartAddDelegated = false;
 function initCart() {
-  if (!window._veloxCartAddDelegation) {
-    window._veloxCartAddDelegation = true;
+  if (!_cartAddDelegated) {
+    _cartAddDelegated = true;
     document.addEventListener('click', function (e) {
       var addBtn = e.target.closest('.btn-add[data-cart-id]');
       if (!addBtn) return;
@@ -3101,9 +3105,10 @@ function ensureImgLightbox() {
 }
 
 /* ─── PRODUCT CARD THUMB STRIP (swap hero) ───── */
+var _pcardThumbsInited = false;
 function initProductGalleryThumbs() {
-  if (window._veloxPcardThumbs) return;
-  window._veloxPcardThumbs = true;
+  if (_pcardThumbsInited) return;
+  _pcardThumbsInited = true;
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('.pcard-thumb');
     if (!btn) return;
@@ -3193,19 +3198,23 @@ function initHeroBrandPreview() {
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
         e.preventDefault();
         activate(order[(i + 1) % order.length], null);
-        document.querySelector('.hero-brand-tab.active').focus();
+        var t1 = document.querySelector('.hero-brand-tab.active');
+        if (t1) t1.focus();
       } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
         e.preventDefault();
         activate(order[(i - 1 + order.length) % order.length], null);
-        document.querySelector('.hero-brand-tab.active').focus();
+        var t2 = document.querySelector('.hero-brand-tab.active');
+        if (t2) t2.focus();
       } else if (e.key === 'Home') {
         e.preventDefault();
         activate(order[0], null);
-        document.querySelector('.hero-brand-tab.active').focus();
+        var t3 = document.querySelector('.hero-brand-tab.active');
+        if (t3) t3.focus();
       } else if (e.key === 'End') {
         e.preventDefault();
         activate(order[order.length - 1], null);
-        document.querySelector('.hero-brand-tab.active').focus();
+        var t4 = document.querySelector('.hero-brand-tab.active');
+        if (t4) t4.focus();
       }
     });
   }
@@ -3559,6 +3568,7 @@ document.addEventListener('DOMContentLoaded', function() {
   initProductGalleryThumbs();
 });
 
+}());
 </script>
 <script>
 (function () {

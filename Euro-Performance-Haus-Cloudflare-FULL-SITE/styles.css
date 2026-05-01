@@ -2315,3 +2315,69 @@ body[data-page="studio"] .studio-canvas-wrap canvas {
   stroke: var(--accent);
 }
 .spindle-title { color: var(--accent); }
+
+
+/* ═══════════════════════════════════════════════
+   index.html overrides — appended after the v5 stylesheet.
+   These match the inline <style> block that index.html was
+   shipping, so the home page (and other pages) look identical
+   to your live site after JS/CSS extraction.
+   ═══════════════════════════════════════════════ */
+
+/* ── Home page: solid white background, no marque photo ── */
+body[data-page="home"] {
+  background: #ffffff;
+  min-height: 100vh;
+  --page-bg-image: none;
+  --page-bg-overlay: #ffffff;
+}
+body[data-page="home"]::before {
+  background-image: none !important;
+  background-color: #ffffff;
+  background-attachment: scroll;
+}
+body[data-page="home"]::after {
+  background: #ffffff;
+}
+
+/* ── Lower overlay opacity so marque images show through more ── */
+body[data-page="shop"] {
+  --page-bg-overlay: linear-gradient(180deg, rgba(251,251,253,0.58) 0%, rgba(245,245,247,0.46) 50%, rgba(245,245,247,0.62) 100%);
+}
+body[data-page="about"] {
+  --page-bg-overlay: linear-gradient(180deg, rgba(251,251,253,0.58) 0%, rgba(245,245,247,0.46) 45%, rgba(245,245,247,0.62) 100%);
+}
+body[data-page="contact"] {
+  --page-bg-overlay: linear-gradient(180deg, rgba(251,251,253,0.58) 0%, rgba(245,245,247,0.46) 45%, rgba(245,245,247,0.62) 100%);
+}
+body[data-page="studio"] {
+  --page-bg-overlay: linear-gradient(180deg, rgba(251,251,253,0.60) 0%, rgba(245,245,247,0.48) 50%, rgba(245,245,247,0.64) 100%);
+}
+
+/* ── Section frost slightly more transparent ── */
+.section-frost {
+  background: rgba(255,255,255,0.56) !important;
+}
+
+/* ── Home hero: solid white behind hero photo, new vignette ── */
+body[data-page="home"] .hero { background: #ffffff; }
+body[data-page="home"] .hero-img-col { background: #ffffff; }
+body[data-page="home"] .hero::before {
+  background: linear-gradient(100deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.85) 34%, rgba(255,255,255,0.55) 48%, #ffffff 56%, #ffffff 100%);
+}
+
+/* ── Hero img can't capture clicks (lets brand tabs receive them) ── */
+.hero-car-img { pointer-events: none; }
+
+/* ── Brand tab strip sits above hero image stacking ── */
+.hero-brand-switch { z-index: 5; }
+
+/* ── Lightbox: don't capture clicks when closed ── */
+.img-lightbox { pointer-events: none; }
+.img-lightbox.is-open { pointer-events: auto; }
+
+/* ── Mobile (<=900px): keep hero image visible instead of hiding ── */
+@media (max-width: 900px) {
+  .hero-img-col { display: block; min-height: 360px; }
+  .hero-text { padding: 60px 0 32px; }
+}
