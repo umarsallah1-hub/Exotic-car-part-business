@@ -1,0 +1,112 @@
+╔══════════════════════════════════════════════════════════╗
+║           VELOX STEER — EXOTIC CAR PARTS WEBSITE         ║
+╚══════════════════════════════════════════════════════════╝
+
+THIS IS THE EXOTIC CAR PARTS BUSINESS (NOT THE VITAMINS).
+
+STACK (STANDARD): CLOUDFLARE
+──────────────────────────────
+  • Static site → Cloudflare Pages (upload assets or Git connect)
+  • Live Car Assistant AI → Cloudflare Worker in cloudflare-worker/
+    (OpenAI key stays in the Worker, never in the browser)
+
+WEBSITE FILES (ROOT OF THIS FOLDER):
+────────────────────────────────────
+  index.html          → Homepage (main entry)
+  shop.html           → Shop / browse all parts
+  about.html          → About page
+  contact.html        → Contact / fitment inquiry form
+  studio.html         → 3D Vehicle Studio
+  styles.css          → All visual styling
+  script.js           → Cart, filters, hero, assistant, etc.
+  vehicle-studio.js   → 3D studio (Three.js, loads from CDN)
+
+ZIP FILES (WHICH ONE TO USE WHERE)
+──────────────────────────────────
+
+  A) CLOUDFLARE PAGES — “Upload assets” / drag-and-drop (USE THIS ONE)
+     File:
+       CLOUDFLARE-PAGES-UPLOAD-8-FILES-ONLY--VeloxSteer--2026-04-24.zip
+     Contains ONLY the eight public website files (HTML/CSS/JS). Nothing else.
+     This avoids “1 of 16 files could not be uploaded” errors: Cloudflare’s
+     Pages asset uploader often rejects hidden files (names starting with .),
+     wrangler.toml, package.json, or paths it does not expect for a static site.
+
+     Wrangler is Cloudflare’s command-line tool for Workers — you do NOT need
+     it for uploading the static site. Ignore Wrangler until you deploy the
+     optional Car Assistant Worker (section below).
+
+  B) FULL ARCHIVE (Git backup, your records — NOT for Pages drag-and-drop)
+       CLOUDFLARE-PAGES--VeloxSteer--SITE-BUILD-2026-04-24.zip
+     Same eight site files PLUS this START HERE file, cloudflare-worker/,
+     google-cloud-function/. Use for version control or unpacking on your PC;
+     do not drag this whole zip into “Upload assets” if uploads fail.
+
+  C) WORKER SOURCE ONLY (deploy from your computer with Wrangler)
+       CLOUDFLARE-WORKER-SOURCE--VeloxSteer--2026-04-24.zip
+     cloudflare-worker folder only — for: cd cloudflare-worker && npm i && wrangler deploy
+     Never required for the storefront Pages upload.
+
+  Copies of A, B, and C are on your Desktop when the bundle is rebuilt.
+
+  Unzip A, then upload the eight extracted files (or select all eight in one go).
+  Do not upload the .zip file itself unless Cloudflare asks for a zip — use the
+  eight loose files if the UI prefers that.
+
+TO PREVIEW LOCALLY:
+───────────────────
+  Open index.html in Chrome or Safari — or use a local server so the 3D studio
+  modules load reliably:  python3 -m http.server 8080
+  then http://localhost:8080/
+
+CLOUDFLARE PAGES (STATIC SITE)
+──────────────────────────────
+  1. dash.cloudflare.com → Workers & Pages → Create → Pages
+  2. Upload assets (drag the root HTML/CSS/JS files) OR connect Git
+  3. Project name e.g. velox-steer — deploy
+
+  CLI from THIS folder (static files only):
+     npx wrangler pages deploy . --project-name=velox-steer
+  (If wrangler tries to upload too much, use a small folder that only contains
+   the seven site files, or exclude old velox-steer-* backup folders.)
+
+CLOUDFLARE WORKER — CAR ASSISTANT (LIVE AI)
+───────────────────────────────────────────
+  Keeps OPENAI_API_KEY on Cloudflare only. Same account as Pages is ideal.
+
+  cd cloudflare-worker
+  npm install
+  npx wrangler login
+  npx wrangler secret put OPENAI_API_KEY
+
+  Edit wrangler.toml [vars]:
+    OPENAI_MODEL     → e.g. gpt-4o-mini
+    ALLOWED_ORIGINS  → your real origins, comma-separated (no path), e.g.
+      https://velox-steer.pages.dev,https://www.yourdomain.com
+    Use * only for quick local tests.
+
+  Local test: file cloudflare-worker/.dev.vars with:
+    OPENAI_API_KEY=sk-...
+    then: npx wrangler dev
+    Assistant “Live AI proxy” can be http://127.0.0.1:8787
+
+  Deploy:  npx wrangler deploy
+  Copy the https://*.workers.dev URL → paste into the site assistant panel.
+
+  Contract (already wired in script.js):
+    POST JSON  { "question": "…" }
+    Response   { "answer": "…" }
+    OPTIONS    CORS preflight
+
+OPTIONAL: GOOGLE CLOUD FUNCTION
+────────────────────────────────
+  If you ever want GCP instead of a Worker, use folder google-cloud-function/
+  (same POST/response contract). Deploy with gcloud; see comments in index.js.
+
+BRANDS ON THIS SITE (this build):
+──────────────────────────────────
+  Audi · BMW · Mercedes-Benz  (three marques only; photography matched per brand)
+
+──────────────────────────────────────────────────────────
+  DO NOT CONFUSE WITH THE MULTIVITAMIN PROJECT FOLDER
+──────────────────────────────────────────────────────────

@@ -1,0 +1,31 @@
+EURO PERFORMANCE HAUS — Full static site upload checklist
+
+REGENERATE THE ZIP (recommended)
+- From this project folder on your Mac, run:  node build-deploy.js
+- That writes ./deploy/ and this ONE zip in the same folder:
+  Euro-Performance-Haus---DRAG-THIS-TO-CLOUDFLARE---one-ZIP-full-site-plus-LOGO.zip
+- Upload that zip (or the entire deploy/ folder contents) to Cloudflare Pages → Upload assets.
+
+WHAT MUST BE IN THE SAME FOLDER ON CLOUDFLARE
+- index.html, shop.html, about.html, contact.html, studio.html
+- styles.css and script.js (required for studio.html; other pages inline CSS/JS in the bundle)
+- vehicle-studio.mjs (3D studio module — not the old vehicle-studio.js alone)
+- models/manifest.json, models/README.txt, models/glb/ (optional .glb files you add)
+- If you use local part photos: the entire images/ folder with PNGs
+
+WHY THE LIVE URL LOOKS “STUCK”
+- Cloudflare Pages does not read files from your computer until you upload a new deployment.
+- Skipping images/ or models/ breaks URLs that point at those paths.
+
+DEPLOY CHECKLIST
+1) Run node build-deploy.js OR unzip Euro-Performance-Haus---DRAG-THIS-TO-CLOUDFLARE---one-ZIP-full-site-plus-LOGO.zip.
+2) Confirm the upload folder contains the files listed above (not only index.html).
+3) Cloudflare Dashboard → Workers & Pages → your project → Upload assets.
+4) After deploy: hard-refresh (Cmd+Shift+R) or use a private window.
+
+VERIFY THE NEW BUILD LOADED
+- DevTools → Console → type: VELOX_STEER_BUILD
+- Expect: "2026-04-23-studio-standard-fit"
+- If undefined, the browser or CDN is still serving an old script.js.
+
+Optional CLI: npx wrangler pages deploy <path-to-folder> --project-name=YOUR_PROJECT

@@ -1,0 +1,18 @@
+VELOX STEER — Cloudflare Pages (full site bundle)
+
+UPLOAD: use VeloxSteer-Cloudflare-FULL-SITE.zip from the parent folder,
+   OR upload every file in this folder together (not only index.html).
+
+Cloudflare: Workers & Pages → Create → Pages → Upload assets.
+Build command: (empty)    Output directory: /
+
+YOUR PUBLIC LINK (you choose the name when creating the project):
+   https://YOUR-PROJECT-NAME.pages.dev/
+Example project name velox-steer-eu → https://velox-steer-eu.pages.dev/
+
+Photos: https://images.unsplash.com (needs internet).
+Fonts: Google Fonts (needs internet).
+
+3D studio: studio.html + vehicle-studio.mjs + models/ (manifest + optional GLBs).
+
+Entry pages: index.html  |  studio.html  |  velox-steer.html (redirects to home)

@@ -1,0 +1,21 @@
+# Euro Performance Haus — Worker (Claude Gus assistant + Stripe Checkout)
+# Deploy: npm i && npx wrangler deploy
+#
+# Required secrets (run these once in your terminal):
+#   npx wrangler secret put ANTHROPIC_API_KEY    ← from console.anthropic.com → API Keys
+#   npx wrangler secret put STRIPE_SECRET_KEY    ← from dashboard.stripe.com → Developers → API keys
+#
+# Payments settle in the Stripe account that owns STRIPE_SECRET_KEY.
+# Apple Pay / Google Pay: enable in Stripe → Settings → Payment methods → register your domain.
+
+name = "euro-performance-haus-assistant"
+main = "src/index.js"
+compatibility_date = "2024-09-01"
+
+[vars]
+CLAUDE_MODEL = "claude-opus-4-7"
+# Opus — strongest reasoning for fitment and build advice (override in dashboard if needed)
+# ALLOWED_ORIGINS = "https://health-vital.com,https://www.health-vital.com"
+ALLOWED_ORIGINS = "*"
+# Optional Stripe payment method override (default in worker: card,link — add paypal when enabled in Stripe):
+# STRIPE_PAYMENT_METHOD_TYPES = "card,link,paypal"

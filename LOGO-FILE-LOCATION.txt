@@ -1,0 +1,17 @@
+Euro Performance Haus — brand logo (header + footer)
+
+FILE YOU NEED (source + deploy):
+  images/euro-performance-haus-brand-logo.png
+
+After running:  node build-deploy.js
+the same file is copied to:
+  deploy/images/euro-performance-haus-brand-logo.png
+
+It is also inside the ONE deploy zip (run node build-deploy.js to create it):
+  Euro-Performance-Haus---DRAG-THIS-TO-CLOUDFLARE---one-ZIP-full-site-plus-LOGO.zip
+  → path inside zip: images/euro-performance-haus-brand-logo.png
+
+If the logo does not show on Cloudflare, you almost certainly uploaded only HTML.
+Upload the whole ZIP, or the whole deploy/ folder including the images/ directory.
+
+See also: deploy/CLOUDFLARE-MUST-UPLOAD-WITH-INDEX.txt (after build)

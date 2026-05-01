@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time High/Low Ticker Scanner</title>
+  <link rel="stylesheet" href="stock-scanner.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Real-Time High/Low Ticker Scanner</h1>
+      <p>Continuously scans symbols and ranks stocks near intraday highs and lows. Settings auto-save and auto-start.</p>
+      <p class="muted">Demo mode is pre-enabled so it runs immediately. Replace API key later for full real-time coverage.</p>
+    </header>
+
+    <section class="controls card">
+      <div class="control-group">
+        <label for="apiKey">Finnhub API Key</label>
+        <input id="apiKey" type="password" placeholder="Enter your Finnhub API key">
+      </div>
+
+      <div class="control-group">
+        <label for="symbols">Symbols (comma-separated)</label>
+        <input id="symbols" type="text" value="AAPL,MSFT,NVDA,TSLA,AMD,META,AMZN,SPY,QQQ,PLTR">
+      </div>
+
+      <div class="control-row">
+        <div class="control-group compact">
+          <label for="threshold">Near High/Low Threshold (%)</label>
+          <input id="threshold" type="number" min="0.1" max="5" step="0.1" value="1.0">
+        </div>
+        <div class="control-group compact">
+          <label for="refreshSeconds">Quote Refresh (sec)</label>
+          <input id="refreshSeconds" type="number" min="5" max="120" step="1" value="20">
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button id="startBtn" type="button">Start Scanner</button>
+        <button id="stopBtn" type="button" disabled>Stop Scanner</button>
+      </div>
+    </section>
+
+    <section class="status card">
+      <div><strong>Status:</strong> <span id="status">Idle</span></div>
+      <div><strong>Market:</strong> <span id="marketStatus">Unknown</span></div>
+      <div><strong>Last Scan:</strong> <span id="lastScan">Never</span></div>
+    </section>
+
+    <section class="ticker-grid">
+      <article class="card">
+        <h2>Near Intraday High</h2>
+        <div id="highTicker" class="ticker-list"></div>
+      </article>
+
+      <article class="card">
+        <h2>Near Intraday Low</h2>
+        <div id="lowTicker" class="ticker-list"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="stock-scanner.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+EURO PERFORMANCE HAUS — copy/paste for Cloudflare
+
+1) ZIP TO UPLOAD (single file — drag into Cloudflare Pages → Upload assets):
+/Users/umarsallah/Documents/Claude/Projects/Exotic car parts business primarily steer/Euro-Performance-Haus---CLOUDFLARE-UPLOAD---2026-04-30---FULL-SITE-plus-LOGO-plus-GUS.zip
+
+   Filename: Euro-Performance-Haus---CLOUDFLARE-UPLOAD---2026-04-30---FULL-SITE-plus-LOGO-plus-GUS.zip
+
+   After unzipping locally you MUST see: images/euro-performance-haus-brand-logo.png
+
+2) FOLDER ALTERNATIVE (upload all files inside this folder, same level as index.html):
+/Users/umarsallah/Documents/Claude/Projects/Exotic car parts business primarily steer/deploy/
+
+3) YOUR LIVE SITE URL — Cloudflare creates this after deploy.
+   When you create the Pages project, pick a unique project name.
+   Then your default link is exactly:
+   https://<that-project-name>.pages.dev/
+
+   Examples (replace with the name YOU typed in Cloudflare):
+   https://euro-performance-haus-eu.pages.dev/
+   https://euro-performance-haus-store.pages.dev/
+
+4) Custom domain (optional): Cloudflare Pages → your project → Custom domains.

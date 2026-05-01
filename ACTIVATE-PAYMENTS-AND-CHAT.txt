@@ -1,0 +1,57 @@
+══════════════════════════════════════════════════════
+  EURO PERFORMANCE HAUS — Activate Stripe + TORQ Chat
+══════════════════════════════════════════════════════
+
+You need to add TWO keys to Cloudflare Pages to go fully live.
+Both take under 2 minutes each.
+
+─────────────────────────────────────────────────────
+1. STRIPE — Accept real payments
+─────────────────────────────────────────────────────
+Get your key:
+  → dashboard.stripe.com → Developers → API keys
+  → Copy your "Secret key" (starts with sk_live_ or sk_test_)
+
+Add to Cloudflare:
+  → dash.cloudflare.com → Workers & Pages → your project
+  → Settings → Environment variables → Add variable
+  Variable name:   STRIPE_SECRET_KEY
+  Value:           sk_live_xxxx (paste your key)
+  → Save → Redeploy
+
+Done! Your Checkout button will now open a real Stripe payment page
+with card, Apple Pay, and Google Pay.
+
+─────────────────────────────────────────────────────
+2. ANTHROPIC — Power TORQ with Claude AI (24/7)
+─────────────────────────────────────────────────────
+Get your key:
+  → console.anthropic.com → API Keys → Create Key
+  → Copy it (starts with sk-ant-api03-)
+
+Add to Cloudflare (same place as above):
+  Variable name:   ANTHROPIC_API_KEY
+  Value:           sk-ant-api03-xxxx (paste your key)
+  → Save → Redeploy
+
+Done! TORQ will respond with expert Claude AI answers instantly,
+with full conversation memory and your EPH product knowledge built in.
+
+─────────────────────────────────────────────────────
+3. REDEPLOY your site
+─────────────────────────────────────────────────────
+After adding both keys, redeploy by uploading the deploy/ folder
+(or run: node build-deploy.js and upload the new zip).
+
+Environment variables only take effect after a new deployment.
+
+─────────────────────────────────────────────────────
+WHAT'S INCLUDED (already built — no code changes needed)
+─────────────────────────────────────────────────────
+✓ deploy/functions/chat.js          — TORQ AI (Claude) endpoint at /chat
+✓ deploy/functions/stripe/checkout.js — Stripe Checkout at /stripe/checkout
+✓ Conversation history (last 18 turns remembered per session)
+✓ Quick-suggest buttons in TORQ chat panel
+✓ Apple Pay + Google Pay enabled via Stripe Link
+✓ Cart badge, qty controls, and checkout button all wired up
+══════════════════════════════════════════════════════

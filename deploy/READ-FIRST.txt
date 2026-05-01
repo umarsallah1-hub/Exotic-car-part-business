@@ -1,0 +1,19 @@
+EURO PERFORMANCE HAUS — Cloudflare Pages (full site bundle)
+
+>>> OPEN: CLOUDFLARE-MUST-UPLOAD-WITH-INDEX.txt (logo + upload checklist)
+
+UPLOAD: use this ONE zip in the parent folder (same folder as deploy/):
+   Euro-Performance-Haus---CLOUDFLARE-UPLOAD---2026-04-30---FULL-SITE-plus-LOGO-plus-GUS.zip
+   OR upload every file and folder from THIS directory together (not only index.html).
+
+Cloudflare: Workers & Pages → Create → Pages → Upload assets.
+Build command: (empty)    Output directory: /
+
+YOUR PUBLIC LINK (you choose the name when creating the project):
+   https://YOUR-PROJECT-NAME.pages.dev/
+Example project name euro-performance-haus-eu → https://euro-performance-haus-eu.pages.dev/
+
+Photos: https://images.unsplash.com (needs internet).
+Fonts: Google Fonts (needs internet).
+
+Entry pages: index.html  |  velox-steer.html (redirects to home)

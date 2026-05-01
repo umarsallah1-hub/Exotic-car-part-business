@@ -1,0 +1,5 @@
+.DS_Store
+*.zip
+
+# Stray temp chunks in project root (do not track)
+/zi*

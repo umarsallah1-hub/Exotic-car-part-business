@@ -1,0 +1,31 @@
+================================================================
+  EURO PERFORMANCE HAUS — read this before uploading
+================================================================
+
+HEADER + FOOTER LOGO FILE (required or logos show broken):
+
+   images/euro-performance-haus-brand-logo.png
+
+Expected size: roughly 200–250 KB. If you deploy without this file, you will not see the logo.
+
+HOW TO UPLOAD (pick one):
+
+  1) Drag THIS ONE ZIP from the project folder into Cloudflare Pages:
+       Euro-Performance-Haus---CLOUDFLARE-UPLOAD---2026-04-30---FULL-SITE-plus-LOGO-plus-GUS.zip
+     (Cloudflare accepts the zip as-is — you do not need to unzip first.)
+
+  2) OR upload the ENTIRE contents of the deploy/ folder:
+     index.html, shop.html, about.html, contact.html, config.js, stripe-catalog.json,
+     AND the whole images/ folder (all files inside it).
+     Do NOT upload only index.html.
+
+AFTER DEPLOY — test the logo URL in your browser (replace with your real domain):
+
+   https://YOUR-PROJECT.pages.dev/images/euro-performance-haus-brand-logo.png
+
+You should see the PNG image. If you see 404, the images folder did not upload.
+
+If you use Git-connected Pages: commit and push:
+   images/euro-performance-haus-brand-logo.png
+
+================================================================

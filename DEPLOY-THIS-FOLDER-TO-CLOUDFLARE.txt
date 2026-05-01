@@ -1,0 +1,18 @@
+Because I think it's what it is a Saudi location yeah I think yeah yeah I think that's what it is usually supposed to give American number should should allow it to butThe “updated website” is NOT automatic. Your live URL only changes when you upload this project to Cloudflare Pages.
+
+RIGHT NOW ON YOUR MAC (this folder)
+- script.js already lists all Audi products with paths like images/audi-....png
+- The images/ folder next to this file holds those PNGs
+- That is the “update.” It is here until you deploy it.
+
+ON THE PUBLIC WEBSITE
+- If you still see old stock photos, the server is still serving an OLD script.js and/or is missing the images/ folder.
+- Unzip the latest deploy zip, then upload so that index.html, shop.html, script.js, and the whole images/ directory are in the SAME place on Cloudflare.
+
+QUICK CHECK AFTER UPLOAD
+Open the site, press F12 (or Cmd+Option+I) → Console, type:
+  VELOX_STEER_BUILD
+It must print: 2026-04-23-studio-standard-fit
+If it says undefined, you are not loading the new script.js.
+
+Read CLOUDFLARE-UPLOAD-INSTRUCTIONS.txt in this folder for the full checklist.

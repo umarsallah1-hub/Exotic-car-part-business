@@ -1,0 +1,3765 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Euro Performance Haus — Aftermarket steering wheels, carbon fibre, exhausts and more for Audi, BMW and Mercedes-Benz. Verified fitment. Direct sourcing.">
+  <meta name="theme-color" content="#1d1d1f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Euro Performance Haus | Aftermarket Parts for Audi, BMW &amp; Mercedes">
+  <meta property="og:description" content="Steering wheels, carbon fibre, exhausts &amp; more — verified fitment, directly sourced for Audi, BMW and Mercedes-Benz.">
+  <meta property="og:image" content="images/bmw-m3-competition-kidney-grille-primary.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="images/bmw-m3-competition-kidney-grille-primary.png">
+  <meta name="velox-stripe-checkout" content="">
+  <title>Euro Performance Haus | Performance &amp; Visual Upgrades for Audi, BMW &amp; Mercedes</title>
+  <script src="config.js"></script>
+  <style>
+/* ═══════════════════════════════════════════════
+   EURO PERFORMANCE HAUS — Stylesheet v5
+   Apple-inspired: calm neutrals, system type, soft depth
+   ═══════════════════════════════════════════════ */
+
+:root {
+  --bg:        #f5f5f7;
+  --bg-2:      #fbfbfd;
+  --surface:   #ffffff;
+  --panel:     #f5f5f7;
+  --text:      #1d1d1f;
+  --muted:     #6e6e73;
+  --dim:       #aeaeb2;
+  --line:      rgba(0,0,0,0.06);
+  --line-2:    rgba(0,0,0,0.04);
+  --accent:    #0071e3;
+  --accent-hover: #0077ed;
+  --gold:      #1d1d1f;
+  --gold-lt:   #424245;
+  --gold-dk:   #000000;
+  --gold-bg:   rgba(0,0,0,0.04);
+  --red:       #bf4800;
+  --green:     #248a3d;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 24px rgba(0,0,0,0.07);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.09);
+  --radius:    14px;
+  --radius-lg: 22px;
+  --font:      -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.47059;
+  letter-spacing: -0.022em;
+  -webkit-font-smoothing: antialiased;
+}
+body.cart-open,
+body.nav-open,
+body.lightbox-open { overflow: hidden; }
+
+/* ── Full-page marque backgrounds (fixed, behind content) ───────── */
+body[data-page="home"] {
+  background: #ffffff;
+  min-height: 100vh;
+  --page-bg-image: none;
+  --page-bg-overlay: #ffffff;
+}
+/* Home: no photo layer — solid white (avoids fixed-bg bleed-through behind hero). */
+body[data-page="home"]::before {
+  background-image: none !important;
+  background-color: #ffffff;
+  background-attachment: scroll;
+}
+body[data-page="home"]::after {
+  background: #ffffff;
+}
+body[data-page="shop"] {
+  --page-bg-image: url('images/bmw-m3-competition-kidney-grille-primary.png');
+  --page-bg-position: center 28%;
+  --page-bg-overlay: linear-gradient(180deg, rgba(251,251,253,0.58) 0%, rgba(245,245,247,0.46) 50%, rgba(245,245,247,0.62) 100%);
+}
+body[data-page="about"] {
+  --page-bg-image: url('images/audi-s4-honeycomb-grille-vehicle.png');
+  --page-bg-position: center 35%;
+  --page-bg-overlay: linear-gradient(180deg, rgba(251,251,253,0.58) 0%, rgba(245,245,247,0.46) 45%, rgba(245,245,247,0.62) 100%);
+}
+body[data-page="contact"] {
+  --page-bg-image: url('images/mercedes-amg-panamericana-grille-primary.png');
+  --page-bg-overlay: linear-gradient(180deg, rgba(251,251,253,0.58) 0%, rgba(245,245,247,0.46) 45%, rgba(245,245,247,0.62) 100%);
+}
+body[data-page="studio"] {
+  --page-bg-image: url('images/bmw-carbon-front-splitter-primary.png');
+  --page-bg-overlay: linear-gradient(180deg, rgba(251,251,253,0.60) 0%, rgba(245,245,247,0.48) 50%, rgba(245,245,247,0.64) 100%);
+}
+body[data-page]::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: var(--page-bg-image);
+  background-size: cover;
+  background-position: var(--page-bg-position, center);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  pointer-events: none;
+}
+body[data-page]::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--page-bg-overlay);
+  pointer-events: none;
+}
+
+.section-frost {
+  background: rgba(255,255,255,0.56) !important;
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+.shop-top-strip { border-bottom: 1px solid var(--line); }
+
+img   { display: block; width: 100%; height: auto; }
+a     { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+.container {
+  width: min(1240px, 92vw);
+  margin: 0 auto;
+}
+
+.skip-link {
+  position: absolute; left: 12px; top: -50px;
+  background: var(--text); color: #fff;
+  padding: 8px 14px; z-index: 9999;
+  font-size: 12px; font-weight: 600; border-radius: 6px;
+}
+.skipIt should just be a white background behind the BMW photo Audi photo in Mercedes photo-link:focus { top: 12px; }
+
+/* ── TOP STRIP (minimal) ─────────────────────── */
+.top-bar {
+  background: rgba(255,255,255,0.78);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-align: center;
+  padding: 7px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+}
+.top-bar-item { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.top-bar-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--dim); flex-shrink: 0; }
+
+/* ── HEADER ───────────────────────────────────── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 400;
+  background: rgba(251,251,253,0.82);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--line);
+  height: 52px;
+  display: flex;
+  align-items: center;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+.logo-badge { display: flex; align-items: center; }
+.logo-text {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+/* Desktop Nav */
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.nav-link {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--muted);
+  padding: 6px 10px;
+  border-radius: 980px;
+  transition: color 0.2s, background 0.2s;
+  white-space: nowrap;
+}
+.nav-link:hover,
+.nav-link.active { color: var(--text); background: rgba(0,0,0,0.04); }
+.nav-link.brand-link:hover { color: var(--accent); }
+
+/* Header Icons */
+.header-icons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.icon-btn {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 8px;
+  color: var(--text);
+  position: relative;
+  transition: background 0.15s;
+  cursor: pointer;
+}
+.icon-btn:hover { background: var(--bg); }
+.icon-btn svg {
+  width: 20px; height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cart-badge {
+  position: absolute;
+  top: 4px; right: 4px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  display: none;
+}
+
+/* Mobile Nav Toggle */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 40px; height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: background 0.15s;
+  cursor: pointer;
+}
+.nav-toggle:hover { background: var(--bg); }
+.nav-bar {
+  width: 22px; height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+/* Mobile Nav */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 390;
+  background: var(--surface);
+  padding: 96px 32px 40px;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+}
+.mobile-nav.is-open { display: flex; }
+.mobile-nav-link {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  transition: color 0.15s;
+}
+.mobile-nav-link:hover { color: var(--accent); }
+
+/* ── HERO ─────────────────────────────────────── */
+.hero {
+  background: transparent;
+  overflow: hidden;
+  position: relative;
+}
+/* Home: soft left vignette only — right side stays solid white behind hero photos */
+body[data-page="home"] .hero {
+  background: #ffffff;
+}
+body[data-page="home"] .hero-img-col {
+  background: #ffffff;
+}
+body[data-page="home"] .hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.85) 34%, rgba(255,255,255,0.55) 48%, #ffffff 56%, #ffffff 100%);
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 540px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.hero-text {
+  padding: 80px 0 80px 0;
+  z-index: 2;
+  position: relative;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 0;
+  height: 0;
+  display: none;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  color: var(--text);
+  text-transform: none;
+  margin-bottom: 16px;
+}
+.hero h1 .gold { color: var(--accent); letter-spacing: -0.04em; }
+.hero-sub {
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 420px;
+  line-height: 1.6;
+  margin-bottom: 36px;
+}
+.hero-ctas {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.hero-social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+.hero-avatars {
+  display: flex;
+}
+.avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--text);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--surface);
+  margin-left: -8px;
+}
+.avatar:first-child { margin-left: 0; }
+.hero-social-txt { font-size: 13px; color: var(--muted); }
+.hero-social-txt strong { color: var(--text); }
+
+/* Hero image column */
+.hero-img-col {
+  position: relative;
+  height: 100%;
+  min-height: 540px;
+  overflow: hidden;
+}
+.hero-car-img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.hero-car-caption {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  right: 20px;
+  z-index: 3;
+  margin: 0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  line-height: 1.4;
+  text-shadow: 0 1px 10px rgba(0,0,0,0.55);
+  pointer-events: none;
+}
+.hero-brand-switch {
+  position: absolute;
+  bottom: 20px;
+  left: 16px;
+  right: 16px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hero-brand-tab {
+  font-family: var(--font);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 2px solid rgba(255,255,255,0.45);
+  background: rgba(0,0,0,0.35);
+  color: #fff;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.hero-brand-tab:hover {
+  border-color: rgba(255,255,255,0.85);
+  background: rgba(0,0,0,0.5);
+}
+.hero-brand-tab.active {
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
+}
+
+/* ── BUTTONS ──────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: Inter, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s, color 0.15s;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: none;
+}
+.btn.primary:hover { background: var(--accent-hover); box-shadow: 0 4px 16px rgba(0,113,227,0.25); }
+.btn.dark {
+  background: var(--text);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.20);
+}
+.btn.dark:hover { background: #333; }
+.btn.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 2px solid var(--line);
+}
+.btn.ghost:hover { border-color: var(--text); }
+.btn.sm { padding: 10px 18px; font-size: 10px; }
+
+/* ── TRUST STATS BAR ──────────────────────────── */
+.stats-bar {
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.stat-item {
+  padding: 24px 20px;
+  text-align: center;
+  border-right: 1px solid var(--line);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 28px;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ── SECTIONS ─────────────────────────────────── */
+.section { padding: 72px 0; }
+.section-sm { padding: 48px 0; }
+.section-head {
+  text-align: center;
+  margin-bottom: 44px;
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.section-head h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(32px, 4vw, 48px);
+  text-transform: none;
+  letter-spacing: -0.045em;
+  color: var(--text);
+  line-height: 1.06;
+  margin-bottom: 12px;
+}
+.section-head p {
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* ── BRAND CARDS ──────────────────────────────── */
+.brand-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.brand-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  display: block;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.brand-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.brand-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+.brand-card:hover img { transform: scale(1.04); }
+.brand-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.10) 60%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+}
+.brand-card-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  color: #fff;
+  line-height: 1;
+}
+.brand-card-cta {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: #fff;
+  opacity: 0.92;
+  margin-top: 6px;
+}
+
+/* ── CATEGORY TILES ───────────────────────────── */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+.cat-tile {
+  background: rgba(255,255,255,0.82);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  text-decoration: none;
+  color: inherit;
+}
+.cat-tile:hover {
+  border-color: rgba(0,0,0,0.12);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+.cat-tile-icon {
+  width: 44px; height: 44px;
+  background: rgba(0,0,0,0.04);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+}
+.cat-tile-icon svg {
+  width: 22px; height: 22px;
+  stroke: var(--accent);
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cat-tile-name {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+/* ── PRODUCT CARDS ────────────────────────────── */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* Shop: breadcrumbs + collection hero (wide catalog look) */
+body[data-page="shop"] .shop-breadcrumb-wrap { padding: 20px 0 0; }
+body[data-page="shop"] .shop-breadcrumb { margin: 0; }
+.shop-breadcrumb {
+  font-size: 12px;
+  color: var(--muted);
+}
+.shop-breadcrumb a { color: var(--accent); }
+.shop-breadcrumb a:hover { text-decoration: underline; }
+.shop-bc-sep { margin: 0 6px; color: var(--dim); }
+.shop-bc-here { color: var(--text); font-weight: 600; }
+.shop-cat-bullets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 14px;
+  margin-bottom: 2px;
+}
+.shop-cat-bullets[hidden] { display: none !important; }
+.shop-cat-bullet {
+  font-size: 13px;
+  color: var(--muted);
+  padding-left: 16px;
+  position: relative;
+}
+.shop-cat-bullet::before {
+  content: '';
+  position: absolute; left: 0; top: 0.45em;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--text);
+  opacity: 0.4;
+}
+/* Exhaust & catalog row — bright image well + gold best-seller pill */
+.pcard--exhaust .pcard-img-wrap { background: #f4f4f6; }
+.pcard--steering .pcard-img-wrap { background: #f4f4f6; }
+.shop-products .pcard--exhaust .badge-bestseller,
+.shop-products .pcard--steering .badge-bestseller {
+  background: linear-gradient(180deg, #d4b896 0%, #b59262 100%);
+  color: #1d1a14;
+  letter-spacing: 0.08em;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.35) inset;
+}
+.pcard-stock {
+  font-size: 12px;
+  font-weight: 600;
+  color: #137a3f;
+  margin: 0 0 4px;
+}
+.pcard-rating { margin: 0 0 6px; line-height: 1.2; }
+.pcard-stars { letter-spacing: 1px; }
+.pcard-star { color: #ddd; font-size: 13px; }
+.pcard-star.is-on { color: #d4a012; }
+.pcard-rev-count { color: var(--muted); font-size: 12px; }
+.pcard-price--from { font-size: 15px; }
+.pcard-price--from .pcard-price-curr { font-size: 11px; color: var(--dim); font-weight: 500; }
+
+/* Homepage: three marque rails (must NOT sit inside .product-grid — that was 4 cols and crushed the rail) */
+.featured-grid-root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.featured-rail {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+  width: 100%;
+  max-width: 100%;
+  justify-content: center;
+}
+.featured-col {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 20px 16px 16px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.featured-col-head {
+  margin-bottom: 16px;
+  padding: 0 4px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.featured-col-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 4px;
+}
+.featured-col-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  margin: 0 0 6px;
+  color: var(--text);
+}
+.featured-col-desc {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.4;
+}
+.featured-col-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+}
+.featured-col-grid .pcard {
+  border-radius: var(--radius);
+}
+.featured-col-grid .pcard-img-wrap {
+  aspect-ratio: 16/10;
+}
+.pcard {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  transition: box-shadow 0.35s cubic-bezier(0.25,0.1,0.25,1), transform 0.35s cubic-bezier(0.25,0.1,0.25,1);
+}
+.pcard:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+.pcard-img-wrap {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: var(--bg);
+  cursor: zoom-in;
+}
+.pcard-img-wrap .pcard-hero-img,
+.pcard-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s;
+}
+.pcard:hover .pcard-img-wrap .pcard-hero-img,
+.pcard:hover .pcard-img-wrap img { transform: scale(1.05); }
+
+.pcard-thumb-row {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  z-index: 3;
+  pointer-events: auto;
+}
+.pcard-thumb {
+  padding: 0;
+  margin: 0;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-radius: 6px;
+  overflow: hidden;
+  width: 44px;
+  height: 34px;
+  cursor: pointer;
+  background: #0a0a0a;
+  flex-shrink: 0;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.pcard-thumb.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(0,113,227,0.45);
+}
+.pcard-thumb:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.pcard-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: none;
+}
+.pcard:hover .pcard-thumb img { transform: none; }
+
+/* Badges */
+.pcard-badges {
+  position: absolute;
+  top: 10px; left: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 2;
+}
+.badge {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  line-height: 1;
+}
+.badge-bestseller { background: var(--accent); color: #fff; }
+.badge-instock    { background: var(--green); color: #fff; }
+.badge-hot        { background: var(--red); color: #fff; }
+
+/* Hover quick-add */
+.pcard-quick {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 12px;
+  background: linear-gradient(to top, rgba(0,0,0,0.55), transparent);
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.20s;
+}
+.pcard:hover .pcard-quick { opacity: 1; }
+
+/* Card body */
+.pcard-body { padding: 14px 16px 16px; }
+.pcard-make {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--muted);
+  margin-bottom: 4px;
+  display: block;
+}
+.pcard-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+.pcard-sub {
+  font-size: 11px;
+  color: var(--dim);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.pcard-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pcard-price {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+.btn-add {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  padding: 8px 14px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 980px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  white-space: nowrap;
+}
+.btn-add:hover { background: var(--accent-hover); transform: scale(1.02); }
+
+/* ── TRUST GRID ───────────────────────────────── */
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.trust-cell {
+  background: rgba(255,255,255,0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.trust-cell > .trust-cell-icon--svg { align-self: flex-start; }
+.trust-cell strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+.trust-cell span {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* ── CTA BAND ─────────────────────────────────── */
+.cta-band {
+  background: var(--text);
+  color: #fff;
+  text-align: center;
+  padding: 72px 0;
+}
+.cta-band .eyebrow { color: rgba(255,255,255,0.55); }
+.cta-band h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(32px, 5vw, 48px);
+  text-transform: none;
+  letter-spacing: -0.045em;
+  margin: 10px 0 14px;
+  line-height: 1.05;
+}
+.cta-band p {
+  font-size: 15px;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 28px;
+}
+
+/* ── FILTER ROW ───────────────────────────────── */
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+.fpill {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  white-space: nowrap;
+}
+.fpill:hover { border-color: rgba(0,0,0,0.18); color: var(--text); }
+.fpill.active {
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
+  box-shadow: none;
+}
+.filter-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--line);
+  flex-shrink: 0;
+}
+
+/* ── NO RESULTS ───────────────────────────────── */
+.no-results {
+  display: none;
+  text-align: center;
+  padding: 64px 0;
+  color: var(--muted);
+}
+.no-results a { color: var(--accent); text-decoration: underline; }
+
+/* ── CART DRAWER ──────────────────────────────── */
+.cart-drawer {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: 420px;
+  z-index: 500;
+  background: var(--surface);
+  box-shadow: -8px 0 40px rgba(0,0,0,0.14);
+  transform: translateX(100%);
+  transition: transform 0.30s cubic-bezier(0.4,0,0.2,1);
+  display: flex;
+  flex-direction: column;
+}
+.cart-drawer.is-open { transform: translateX(0); }
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 499;
+  background: rgba(0,0,0,0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.30s;
+}
+.cart-overlay.is-visible { opacity: 1; pointer-events: auto; }
+
+.cart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.cart-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+.cart-close-btn {
+  width: 32px; height: 32px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.cart-close-btn:hover { background: var(--bg-2); color: var(--text); }
+
+.cart-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 100%;
+  text-align: center;
+  color: var(--muted);
+}
+.cart-empty-icon { display: flex; align-items: center; justify-content: center; color: var(--dim); }
+.cart-empty-icon svg { opacity: 0.72; }
+.cart-close-x { font-size: 20px; line-height: 1; font-weight: 300; }
+
+.cart-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+.cart-item-img {
+  width: 64px; height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.cart-item-info { flex: 1; min-width: 0; }
+.cart-item-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cart-item-sub {
+  font-size: 10px;
+  color: var(--dim);
+  margin-bottom: 6px;
+}
+.cart-item-price {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--text);
+}
+.cart-item-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.qty-btn {
+  width: 26px; height: 26px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.qty-btn:hover { background: var(--bg); }
+.qty-num { font-size: 12px; font-weight: 700; min-width: 20px; text-align: center; }
+.cart-item-remove,
+.cart-remove-btn {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: var(--dim);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 2px 0;
+  transition: color 0.15s;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cart-item-remove:hover,
+.cart-remove-btn:hover { color: #D0021B; }
+
+.cart-foot {
+  flex-shrink: 0;
+  padding: 20px 24px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.cart-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.cart-total-label { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.10em; }
+.cart-total-amount { font-family: var(--font-display); font-weight: 800; font-size: 24px; color: var(--text); }
+.cart-checkout-btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  background: var(--accent);
+  color: #fff;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  border-radius: 980px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  text-decoration: none;
+}
+.cart-checkout-btn:hover { background: var(--accent-hover); }
+.cart-note { font-size: 10px; color: var(--dim); text-align: center; margin-top: 8px; }
+
+/* ── TOAST ────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--text);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  z-index: 600;
+  white-space: nowrap;
+  border: 1px solid rgba(255,255,255,0.12);
+  transition: transform 0.25s, opacity 0.25s;
+  opacity: 0;
+  pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* ── FOOTER ───────────────────────────────────── */
+.site-footer {
+  background: var(--text);
+  color: rgba(255,255,255,0.75);
+  padding: 56px 0 32px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  text-transform: none;
+  color: #fff;
+  letter-spacing: -0.02em;
+  margin-top: 10px;
+}
+.footer-brand-tag { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 4px; line-height: 1.5; }
+.footer-col h4 {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.40);
+  margin-bottom: 14px;
+}
+.footer-col a {
+  display: block;
+  font-size: 13px;
+  color: rgba(255,255,255,0.70);
+  margin-bottom: 10px;
+  transition: color 0.15s;
+}
+.footer-col a:hover { color: #fff; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.footer-copy { font-size: 11px; color: rgba(255,255,255,0.35); }
+
+/* ── CONTACT LAYOUT ───────────────────────────── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 48px;
+  align-items: start;
+}
+.contact-info { padding-top: 8px; }
+.trust-cell-stack { display: flex; flex-direction: column; gap: 24px; }
+.trust-cell-block {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.trust-cell-block .trust-cell-icon {
+  flex-shrink: 0;
+  width: 44px; height: 44px;
+  background: rgba(0,0,0,0.04);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+}
+.trust-cell-block .trust-cell-icon--svg {
+  border: none;
+  background: rgba(0, 113, 227, 0.08);
+  color: var(--accent);
+}
+.trust-cell-block strong { display: block; font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.trust-cell-block span { font-size: 12px; color: var(--muted); line-height: 1.55; }
+.contact-form-wrap {
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+}
+.contact-form-wrap form { display: flex; flex-direction: column; gap: 14px; }
+.contact-submit { width: 100%; padding: 16px; font-size: 11px; margin-top: 4px; }
+#form-note { font-size: 12px; color: var(--green); min-height: 18px; margin-top: 4px; }
+
+/* ── FORM ELEMENTS ────────────────────────────── */
+.form-row  { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+input, select, textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+input::placeholder, textarea::placeholder { color: var(--dim); }
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(0,113,227,0.15);
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+textarea { min-height: 120px; resize: vertical; }
+
+/* ── PAGE HERO (shop, etc.) ───────────────────── */
+#catalog-filters { scroll-margin-top: 96px; }
+.page-hero-title {
+  font-family: var(--font-display, system-ui);
+  font-weight: 600;
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -0.04em;
+  margin-bottom: 6px;
+  line-height: 1.08;
+}
+.page-hero-accent { color: var(--accent); }
+.page-hero-lead {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+
+/* ── ABOUT FEATURES ───────────────────────────── */
+.feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.feature-card {
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.feature-card img { aspect-ratio: 16/9; object-fit: cover; }
+.feature-card-body { padding: 20px; }
+.feature-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.feature-card-body h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.feature-card-body p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+/* ── PRODUCT IMAGE LIGHTBOX ───────────────────── */
+.img-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 650;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s;
+}
+.img-lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.img-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.82);
+  cursor: pointer;
+}
+.img-lightbox-panel {
+  position: relative;
+  z-index: 1;
+  max-width: min(920px, 96vw);
+  max-height: min(90vh, 880px);
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+.img-lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.img-lightbox-close:hover { background: var(--line); }
+.img-lightbox-view {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a0a;
+}
+.img-lightbox-img {
+  width: 100%;
+  max-height: min(62vh, 560px);
+  object-fit: contain;
+  background: #0a0a0a;
+}
+.img-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 52px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+  transition: background 0.15s;
+}
+.img-lightbox-nav:hover { background: rgba(255,255,255,0.22); }
+.img-lightbox-prev { left: 10px; }
+.img-lightbox-next { right: 10px; }
+.img-lightbox-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  background: rgba(0,0,0,0.04);
+  justify-content: center;
+}
+.img-lightbox-thumb {
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  overflow: hidden;
+  width: 56px;
+  height: 42px;
+  cursor: pointer;
+  background: #111;
+}
+.img-lightbox-thumb.is-active { border-color: var(--accent); }
+.img-lightbox-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.img-lightbox-count {
+  margin: 0;
+  padding: 6px 14px 0;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+.img-lightbox-meta {
+  padding: 16px 20px 20px;
+  border-top: 1px solid var(--line);
+}
+.img-lightbox-make {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 6px;
+}
+.img-lightbox-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  line-height: 1.25;
+}
+.img-lightbox-sub {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ── SPINDLE (site guide, bottom-right) ──────── */
+.spindle-root {
+  position: fixed;
+  z-index: 480;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  font-family: var(--font-body, system-ui);
+}
+.spindle-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px 12px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(0,0,0,0.12);
+  background: linear-gradient(145deg, #1d1d1f 0%, #2d2d32 100%);
+  color: #f5f5f7;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.spindle-fab:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 36px rgba(0,0,0,0.28);
+}
+.spindle-fab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.spindle-fab-icon {
+  display: flex;
+  width: 26px;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+}
+.spindle-fab-icon svg { width: 15px; height: 15px; stroke: #f5f5f7; fill: none; stroke-width: 2; }
+.spindle-panel {
+  display: none;
+  width: min(420px, calc(100vw - 32px));
+  max-height: min(640px, 85vh);
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.spindle-root.is-open .spindle-panel { display: flex; }
+.spindle-head {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255,255,255,0.5);
+  flex-shrink: 0;
+}
+.spindle-head-titles { min-width: 0; flex: 1; }
+.spindle-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.spindle-clear {
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.spindle-clear:hover { color: var(--text); background: var(--bg-2); }
+.spindle-title {
+  font-family: var(--font-display, system-ui);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0;
+  line-height: 1.2;
+}
+.spindle-tag {
+  margin: 2px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  width: 100%;
+}
+.spindle-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.spindle-close:hover { background: var(--bg-2); }
+.spindle-body {
+  padding: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.spindle-sheet-top {
+  flex-shrink: 0;
+  padding: 10px 16px 8px;
+  border-bottom: 1px solid var(--line-2);
+  background: rgba(255,255,255,0.35);
+}
+.spindle-thread-wrap {
+  flex: 1 1 auto;
+  min-height: 120px;
+  max-height: min(42vh, 320px);
+  display: flex;
+  flex-direction: column;
+}
+.spindle-thread {
+  flex: 1 1 auto;
+  min-height: 100px;
+  max-height: min(46vh, 340px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 12px 16px 10px;
+  -webkit-overflow-scrolling: touch;
+}
+.spindle-composer {
+  flex-shrink: 0;
+  padding: 10px 16px 14px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-2);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.spindle-proxy-hint {
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--dim);
+}
+.spindle-msg {
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.spindle-msg--user {
+  align-self: flex-end;
+  max-width: 92%;
+  background: rgba(0, 113, 227, 0.09);
+  border: 1px solid rgba(0, 113, 227, 0.22);
+}
+.spindle-msg--assistant,
+.spindle-msg--typing {
+  align-self: flex-start;
+  max-width: 100%;
+  background: rgba(0, 0, 0, 0.035);
+  border: 1px solid var(--line);
+}
+.spindle-msg-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.spindle-msg-body {
+  line-height: 1.5;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.spindle-typing-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 0 2px;
+}
+.spindle-typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+  animation: spindle-typing 1.15s ease-in-out infinite;
+}
+.spindle-typing-dots span:nth-child(2) { animation-delay: 0.18s; }
+.spindle-typing-dots span:nth-child(3) { animation-delay: 0.36s; }
+@keyframes spindle-typing {
+  0%, 70%, 100% { opacity: 0.28; transform: scale(0.9); }
+  35% { opacity: 1; transform: scale(1); }
+}
+.spindle-intro {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.spindle-intro a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.spindle-intro a:hover { text-decoration: underline; }
+.spindle-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.spindle-chip {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text);
+  background: rgba(0, 113, 227, 0.08);
+  border: 1px solid rgba(0, 113, 227, 0.2);
+  transition: background 0.15s;
+}
+.spindle-chip:hover { background: rgba(0, 113, 227, 0.14); }
+.spindle-form {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.spindle-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  font-size: 13px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.spindle-form .btn { flex-shrink: 0; padding: 10px 14px; }
+.spindle-voice-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.spindle-voice-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.spindle-mic {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+.spindle-mic:hover { border-color: rgba(0,0,0,0.14); }
+.spindle-mic.is-listening {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(0, 113, 227, 0.15);
+}
+.spindle-proxy {
+  margin-top: 0;
+  font-size: 11px;
+  color: var(--dim);
+  line-height: 1.45;
+}
+.spindle-proxy summary { cursor: pointer; font-weight: 600; color: var(--muted); }
+.spindle-proxy input[type="url"] {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  font-size: 11px;
+}
+.spindle-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 720px) {
+  .spindle-root { bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
+
+/* ── MOBILE CTA BAR ───────────────────────────── */
+.mobile-cta-bar {
+  display: none;
+  position: fixed;
+  left: 12px; right: 12px; bottom: 12px;
+  z-index: 150;
+}
+.mobile-cta-bar .btn { width: 100%; padding: 18px; box-shadow: 0 12px 32px rgba(0,0,0,0.20); }
+
+/* ── FOCUS ────────────────────────────────────── */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ══ RESPONSIVE ════════════════════════════════ */
+
+@media (max-width: 1080px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+  .cat-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .featured-rail { grid-template-columns: 1fr; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-img-col { min-height: 360px; }
+  .hero-text { padding: 60px 0 32px; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .stat-item:nth-child(2) { border-right: none; }
+  .trust-grid { grid-template-columns: 1fr; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .feature-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .studio-layout { grid-template-columns: 1fr; }
+  .studio-canvas-wrap { height: 48vh; min-height: 320px; }
+}
+
+@media (max-width: 720px) {
+  .primary-nav { display: none; }
+  .nav-toggle  { display: flex; }
+  .brand-grid  { grid-template-columns: 1fr; gap: 12px; }
+  .brand-card  { aspect-ratio: 16/9; }
+  .product-grid { grid-template-columns: 1fr; }
+  .cat-grid    { grid-template-columns: repeat(2, 1fr); }
+  .stats-bar   { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .section     { padding: 52px 0; }
+  .filter-row  { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+  .filter-divider { display: none; }
+  .mobile-cta-bar { display: block; }
+  body { padding-bottom: 80px; }
+  .cart-drawer { width: 100%; }
+  .top-bar { gap: 16px; font-size: 10px; }
+  .top-bar-item:nth-child(n+3) { display: none; }
+}
+
+/* ── Trust / icon cells (no emoji) ─────────────── */
+.trust-cell-icon--svg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(0, 113, 227, 0.08);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.trust-cell-icon--svg svg { display: block; }
+
+/* ── Product card → 3D studio link ─────────────── */
+.pcard-studio {
+  padding: 10px 16px 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.studio-link {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+}
+.studio-link:hover { text-decoration: underline; }
+.pcard-studio-hint {
+  font-size: 10px;
+  color: var(--dim);
+  letter-spacing: 0.02em;
+}
+
+/* ── 3D Studio page ────────────────────────────── */
+.studio-hero { border-bottom: 1px solid var(--line); }
+.studio-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing: -0.04em;
+  margin-bottom: 8px;
+}
+.studio-lead {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.55;
+  max-width: 720px;
+}
+.studio-lead-muted {
+  font-size: 13px;
+  color: var(--dim);
+  margin-top: 12px;
+  max-width: 720px;
+  line-height: 1.5;
+}
+.studio-body { padding-top: 48px; padding-bottom: 72px; }
+.studio-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: 28px;
+  align-items: start;
+}
+.studio-canvas-wrap {
+  min-height: 420px;
+  height: min(62vh, 560px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, #eef0f5 0%, #fafbfd 100%);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  position: relative;
+}
+/* Do not override canvas width/height with !important — it breaks WebGL buffer vs display sync. */
+.studio-canvas-wrap canvas {
+  display: block;
+}
+.studio-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.studio-panel-block {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255,255,255,0.55);
+}
+.studio-h2 {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+.studio-small {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+.studio-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  background: rgba(0,0,0,0.05);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.vs-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.vs-btn-row-wrap .fpill { font-size: 10px; padding: 7px 12px; }
+.studio-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 12px 0 6px;
+}
+.studio-label:first-of-type { margin-top: 0; }
+.studio-color {
+  width: 100%;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 2px;
+  cursor: pointer;
+  background: var(--surface);
+}
+.studio-select {
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 13px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+.studio-select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.studio-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+.studio-check input { width: 16px; height: 16px; accent-color: var(--accent); }
+.studio-reset { width: 100%; margin-bottom: 10px; }
+.studio-shop { width: 100%; text-align: center; display: block; }
+.studio-match {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.shop-studio-tease {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.shop-studio-tease a { color: var(--accent); font-weight: 600; }
+.shop-studio-tease a:hover { text-decoration: underline; }
+
+/* ═══════════════════════════════════════════════
+   STUDIO v2 — brand selector + full-width canvas
+   ═══════════════════════════════════════════════ */
+
+/* ── Brand bar ──────────────────────────────── */
+.studio-brand-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0 14px;
+  position: relative;
+  z-index: 40;
+}
+.brand-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ── Brand selector item (wrapper for btn + dropdown) ── */
+.brand-selector-item {
+  position: relative;
+}
+.brand-selector-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+.brand-selector-btn .bsb-chevron {
+  flex-shrink: 0;
+  transition: transform 0.18s;
+  stroke: currentColor;
+}
+.brand-selector-item.is-open .brand-selector-btn .bsb-chevron {
+  transform: rotate(180deg);
+}
+.brand-selector-item.is-open > .brand-selector-btn {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* ── Dropdown ───────────────────────────────── */
+.brand-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 200;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.14), 0 2px 8px rgba(0,0,0,0.06);
+  padding: 10px;
+  min-width: 220px;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+}
+.brand-selector-item.is-open .brand-dropdown {
+  display: flex;
+}
+
+/* ── Model cards (inside dropdown) ─────────── */
+.model-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  padding: 10px 13px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+  line-height: 1.25;
+}
+.model-card span {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.model-card:hover {
+  background: var(--bg-2);
+  border-color: var(--line);
+}
+.model-card.active {
+  background: rgba(0,113,227,0.08);
+  border-color: rgba(0,113,227,0.25);
+  color: var(--accent);
+}
+.model-card.active span { color: var(--accent); opacity: 0.75; }
+
+/* ── Selected label ─────────────────────────── */
+.studio-selected-label {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 12px;
+  font-weight: 500;
+}
+
+/* ── Canvas section ─────────────────────────── */
+.studio-canvas-section {
+  background: linear-gradient(160deg, #eef0f5 0%, #f7f8fc 100%);
+  position: relative;
+}
+/* Override old .studio-canvas-wrap for the new full-width layout */
+body[data-page="studio"] .studio-canvas-wrap {
+  width: 100%;
+  height: min(68vh, 620px);
+  min-height: 380px;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+body[data-page="studio"] .studio-canvas-wrap canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+.studio-canvas-hint {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 8px 0 4px;
+  min-height: 20px;
+}
+
+/* ── Controls bar ───────────────────────────── */
+.studio-controls-section {
+  border-top: 1px solid var(--line);
+  padding: 20px 0 24px;
+}
+.studio-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+}
+.studio-ctrl-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.studio-ctrl-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.studio-ctrl-colors .vs-btn-row { gap: 4px; }
+.studio-color-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.studio-color-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+.studio-color-item .studio-color {
+  width: 44px;
+  height: 34px;
+  padding: 2px;
+  border-radius: 8px;
+}
+.studio-ctrl-actions {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.studio-ctrl-actions .studio-check {
+  margin: 0;
+}
+
+/* ── Responsive ─────────────────────────────── */
+@media (max-width: 680px) {
+  .brand-dropdown { min-width: 180px; }
+  .studio-controls-row { gap: 16px; }
+  body[data-page="studio"] .studio-canvas-wrap { height: 52vh; min-height: 320px; }
+}
+
+/* ═══════════════════════════════════════════════
+   TORQ — chatbot rebrand
+   ═══════════════════════════════════════════════ */
+.spindle-fab {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+}
+.spindle-fab-icon svg {
+  stroke: var(--accent);
+}
+.spindle-title { color: var(--accent); }
+
+</style>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="top-bar" aria-hidden="true">
+    <span class="top-bar-item"><span class="top-bar-dot"></span>500+ Satisfied Customers</span>
+    <span class="top-bar-item"><span class="top-bar-dot"></span>Verified Fitment on Every Order</span>
+    <span class="top-bar-item"><span class="top-bar-dot"></span>&lt;24h Reply Time</span>
+    <span class="top-bar-item"><span class="top-bar-dot"></span>Direct from Verified Suppliers</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Euro Performance Haus Home">
+        <span class="logo-badge">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <polygon points="18,2 33,10.5 33,25.5 18,34 3,25.5 3,10.5" fill="#1d1d1f"/>
+            <path d="M11 13L18 23L25 13" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="logo-text">Euro Performance Haus</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <a class="nav-link brand-link" href="shop.html?make=audi">Audi</a>
+        <a class="nav-link brand-link" href="shop.html?make=bmw">BMW</a>
+        <a class="nav-link brand-link" href="shop.html?make=mercedes">Mercedes</a>
+        <a class="nav-link" href="shop.html">All Parts</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+      </nav>
+      <div class="header-icons">
+        <a class="icon-btn" href="shop.html#catalog-filters" aria-label="Browse parts catalog">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
+        <button class="icon-btn" id="cart-btn" aria-label="Open cart">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+        <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-label="Open menu">
+          <span class="nav-bar"></span><span class="nav-bar"></span><span class="nav-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a class="mobile-nav-link" href="shop.html?make=audi">Audi</a>
+    <a class="mobile-nav-link" href="shop.html?make=bmw">BMW</a>
+    <a class="mobile-nav-link" href="shop.html?make=mercedes">Mercedes</a>
+    <a class="mobile-nav-link" href="shop.html">All Parts</a>
+    <a class="mobile-nav-link" href="about.html">About</a>
+    <a class="mobile-nav-link" href="contact.html">Contact</a>
+  </nav>
+
+  <main id="main">
+
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-text">
+            <p class="hero-eyebrow">Performance &amp; Visual Upgrades</p>
+            <h1>Built for<br><span class="gold">Audi. BMW.</span><br><span class="gold">Mercedes.</span></h1>
+            <p class="hero-sub">Grilles, exhausts, carbon fibre, downpipes and more — verified fitment, directly sourced.</p>
+            <div class="hero-ctas">
+              <a class="btn primary" href="shop.html">Boost My Car</a>
+              <a class="btn ghost" href="contact.html">Get Fitment Help</a>
+            </div>
+            <div class="hero-social">
+              <div class="hero-avatars" aria-hidden="true">
+                <div class="avatar">J</div><div class="avatar">M</div><div class="avatar">A</div><div class="avatar">R</div>
+              </div>
+              <span class="hero-social-txt"><strong>500+</strong> satisfied customers</span>
+            </div>
+          </div>
+          <div class="hero-img-col">
+            <img class="hero-car-img" id="hero-car-img"
+                 src="images/bmw-front-end-user.png"
+                 alt="BMW front-end performance view">
+            <p class="hero-car-caption" id="hero-car-caption">BMW M3 G80 — front-end performance view.</p>
+            <div class="hero-brand-switch" id="hero-brand-tabs" role="tablist" aria-label="Hero photo by car brand">
+              <button type="button" class="hero-brand-tab" role="tab" aria-selected="false" tabindex="-1" data-brand="audi">Audi</button>
+              <button type="button" class="hero-brand-tab active" role="tab" aria-selected="true" tabindex="0" data-brand="bmw">BMW</button>
+              <button type="button" class="hero-brand-tab" role="tab" aria-selected="false" tabindex="-1" data-brand="mercedes">Mercedes</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats-bar">
+      <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Brands Covered</div></div>
+      <div class="stat-item"><div class="stat-num">59+</div><div class="stat-label">Parts Available</div></div>
+      <div class="stat-item"><div class="stat-num">&lt;24h</div><div class="stat-label">Reply Time</div></div>
+      <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Verified Fitment</div></div>
+    </div>
+
+    <section class="section section-frost">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Shop by Make</span>
+          <h2>Choose Your Brand</h2>
+          <p>Select your car to browse parts built for your exact chassis.</p>
+        </div>
+        <div class="brand-grid">
+          <a class="brand-card" href="shop.html?make=audi">
+            <img src="images/audi-front-end-user.png" alt="Audi front-end performance view">
+            <div class="brand-card-overlay">
+              <div class="brand-card-name">Audi</div>
+              <span class="brand-card-cta">Shop Audi &rarr;</span>
+            </div>
+          </a>
+          <a class="brand-card" href="shop.html?make=bmw">
+            <img src="images/bmw-front-end-user.png" alt="BMW front-end performance view">
+            <div class="brand-card-overlay">
+              <div class="brand-card-name">BMW</div>
+              <span class="brand-card-cta">Shop BMW &rarr;</span>
+            </div>
+          </a>
+          <a class="brand-card" href="shop.html?make=mercedes">
+            <img src="images/mercedes-front-end-user.png" alt="Mercedes-AMG front-end performance view">
+            <div class="brand-card-overlay">
+              <div class="brand-card-name">Mercedes</div>
+              <span class="brand-card-cta">Shop Mercedes &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-frost">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Categories</span>
+          <h2>What We Offer</h2>
+          <p>Seven upgrade categories, every part fits your exact chassis.</p>
+        </div>
+        <div class="cat-grid">
+          <a class="cat-tile" href="shop.html?cat=grille">
+            <div class="cat-tile-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><line x1="3" y1="11" x2="21" y2="11"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="8" y1="7" x2="8" y2="17"/><line x1="13" y1="7" x2="13" y2="17"/><line x1="18" y1="7" x2="18" y2="17"/></svg>
+            </div>
+            <span class="cat-tile-name">Front Grilles</span>
+          </a>
+          <a class="cat-tile" href="shop.html?cat=carbon">
+            <div class="cat-tile-icon">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 22,8.5 22,15.5 12,22 2,15.5 2,8.5"/><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="8.5" x2="22" y2="8.5"/><line x1="2" y1="15.5" x2="22" y2="15.5"/></svg>
+            </div>
+            <span class="cat-tile-name">Carbon Fibre</span>
+          </a>
+          <a class="cat-tile" href="shop.html?cat=exhaust">
+            <div class="cat-tile-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 12h12"/><path d="M4 7h9"/><path d="M4 17h7"/><circle cx="20" cy="12" r="2"/></svg>
+            </div>
+            <span class="cat-tile-name">Exhausts</span>
+          </a>
+          <a class="cat-tile" href="shop.html?cat=downpipe">
+            <div class="cat-tile-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M9 18h6"/><path d="M7 21h10"/><circle cx="12" cy="13" r="3"/></svg>
+            </div>
+            <span class="cat-tile-name">Downpipes</span>
+          </a>
+          <a class="cat-tile" href="shop.html?cat=intake">
+            <div class="cat-tile-icon">
+              <svg viewBox="0 0 24 24"><path d="M3 12h5"/><path d="M16 12h5"/><circle cx="12" cy="12" r="4"/><path d="M12 2v4"/><path d="M12 18v4"/></svg>
+            </div>
+            <span class="cat-tile-name">Cold Air Intakes</span>
+          </a>
+          <a class="cat-tile" href="shop.html?cat=wheel">
+            <div class="cat-tile-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="3" x2="12" y2="9"/><line x1="3" y1="12" x2="9" y2="12"/><line x1="21" y1="12" x2="15" y2="12"/><line x1="12" y1="21" x2="12" y2="15"/></svg>
+            </div>
+            <span class="cat-tile-name">Wheels</span>
+          </a>
+          <a class="cat-tile" href="shop.html?cat=steering">
+            <div class="cat-tile-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><line x1="12" y1="5" x2="12" y2="8.5"/><line x1="12" y1="15.5" x2="12" y2="19"/><line x1="5" y1="12" x2="8.5" y2="12"/><line x1="15.5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+            <span class="cat-tile-name">Steering Wheels</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-frost">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Curated</span>
+          <h2>Featured by marque</h2>
+          <p>Bestsellers and standouts in dedicated columns for Audi, BMW and Mercedes — each column uses that marque’s photography only.</p>
+        </div>
+        <div class="featured-grid-root" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-frost">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-cell">
+            <div class="trust-cell-icon trust-cell-icon--svg" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 011.4 0l2.3 2.3a1 1 0 010 1.4L10.4 17.4a4.2 4.2 0 01-5.9 0l-.7-.7a4.2 4.2 0 010-5.9L14.7 6.3z"/><path d="M5 19l2-2"/></svg></div>
+            <strong>Exact Fitment</strong>
+            <span>Every product lists year, trim and chassis code. We confirm before shipping.</span>
+          </div>
+          <div class="trust-cell">
+            <div class="trust-cell-icon trust-cell-icon--svg" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg></div>
+            <strong>Direct Sourced</strong>
+            <span>Verified suppliers, competitive pricing, and traceability on every order.</span>
+          </div>
+          <div class="trust-cell">
+            <div class="trust-cell-icon trust-cell-icon--svg" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8.5z"/></svg></div>
+            <strong>Real Support</strong>
+            <span>A real person responds in under 24 hours. No bots, no ticket queues.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <span class="eyebrow">Ready?</span>
+        <h2>Make It Stand Out.</h2>
+        <p>Browse all parts for your Audi, BMW or Mercedes.</p>
+        <a class="btn primary" href="shop.html">Browse All Parts</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="index.html" aria-label="Euro Performance Haus home" style="display:inline-flex;">
+            <svg width="28" height="28" viewBox="0 0 36 36" fill="none"><polygon points="18,2 33,10.5 33,25.5 18,34 3,25.5 3,10.5" fill="#f5f5f7"/><path d="M11 13L18 23L25 13" stroke="#1d1d1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <div class="footer-brand-name">Euro Performance Haus</div>
+          <div class="footer-brand-tag">Performance &amp; visual upgrades for Audi, BMW and Mercedes-Benz.</div>
+        </div>
+        <div class="footer-col"><h4>Shop</h4><a href="shop.html?make=audi">Audi</a><a href="shop.html?make=bmw">BMW</a><a href="shop.html?make=mercedes">Mercedes</a><a href="shop.html">All Parts</a></div>
+        <div class="footer-col"><h4>Categories</h4><a href="shop.html?cat=steering">Steering Wheels</a><a href="shop.html?cat=grille">Front Grilles</a><a href="shop.html?cat=carbon">Carbon Fibre</a><a href="shop.html?cat=exhaust">Exhausts</a><a href="shop.html?cat=downpipe">Downpipes</a><a href="shop.html?cat=intake">Cold Air Intakes</a><a href="shop.html?cat=wheel">Wheels</a></div>
+        <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">&copy; 2026 Euro Performance Haus. All rights reserved.</span>
+        <span class="footer-copy">Verified fitment on every order.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-cta-bar"><a class="btn primary" href="shop.html">Shop Now</a></div>
+
+  <div class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div class="cart-head"><span class="cart-title">Your Cart</span><button type="button" class="cart-close-btn" id="cart-close" aria-label="Close cart"><span class="cart-close-x" aria-hidden="true">&times;</span></button></div>
+    <div class="cart-body" id="cart-body"><div class="cart-empty"><div class="cart-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg></div><p>Your cart is empty.</p><a class="btn sm" href="shop.html">Browse Parts</a></div></div>
+    <div class="cart-foot" id="cart-foot" style="display:none;"><div class="cart-total-row"><span class="cart-total-label">Total</span><span class="cart-total-amount" id="cart-total">$0</span></div><a class="cart-checkout-btn" href="contact.html">Checkout</a><p class="cart-note">Secure checkout powered by Stripe</p></div>
+  </div>
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+/* ═══════════════════════════════════════════════
+   EURO PERFORMANCE HAUS — script.js v6
+   Per-SKU hero (Unsplash) + unique alternates (Pexels)
+   Homepage rails: Audi | BMW | Mercedes (never mixed)
+   Lightbox · Cart · Filters · Car Assistant (voice + optional proxy AI)
+   Build 2026-04-26: All catalog heroes use images/*.png (no Unsplash/Pexels watermarks). TORQ chat = thread + fixed composer.
+   ═══════════════════════════════════════════════ */
+
+'use strict';
+window.VELOX_STEER_BUILD = '2026-04-27-no-studio-hero-clicks';
+
+/* Legacy helpers: Unsplash id → URL, Pexels id → URL (optional alternates in data). Catalog SKUs use images/*.png. */
+function P(id) {
+  return 'https://images.unsplash.com/photo-' + id + '?w=880&auto=format&fit=crop&q=82';
+}
+
+function R(pexelsId) {
+  return 'https://images.pexels.com/photos/' + pexelsId + '/pexels-photo-' + pexelsId + '.jpeg?auto=compress&cs=tinysrgb&w=880&fit=crop';
+}
+
+/** Primary + alternates for card + lightbox (`extra` = full URL, `images/…` path, or Unsplash id for P()). */
+function productPhotoUrls(p) {
+  var out = [p.img];
+  (p.extra || []).forEach(function (x) {
+    if (typeof x !== 'string' || !x) return;
+    if (x.indexOf('http') === 0) out.push(x);
+    else if (x.indexOf('images/') === 0 || /\.(png|jpe?g|webp|gif|svg)(\?|#|$)/i.test(x)) out.push(x);
+    else out.push(P(x));
+  });
+  return out;
+}
+
+var PRODUCTS = [
+
+  { id:'a1', make:'audi', cat:'grille',   badge:'bestseller', name:'RS Honeycomb Front Grille',         sub:'Fits A4/S4 B9 · 2017–2024',       price:289.99, img:'images/audi-rs-honeycomb-grille-product.png', extra:['images/audi-s4-honeycomb-grille-vehicle.png'] },
+  { id:'a2', make:'audi', cat:'grille',   badge:'instock',    name:'S-Line Gloss Black Grille',         sub:'Fits A3/S3 8V · 2013–2020',       price:229.99, img:'images/audi-sline-gloss-black-grille-product.png', extra:['images/audi-sline-gloss-black-grille-vehicle.png'] },
+  { id:'a3', make:'audi', cat:'carbon',   badge:'bestseller', name:'Carbon Fibre Mirror Caps',          sub:'Fits A4/A5/S4/S5 B9 · 2017+',     price:149.99, img:'images/audi-carbon-mirror-caps-primary.png', extra:['images/audi-carbon-mirror-caps-secondary.png'] },
+  { id:'a4', make:'audi', cat:'carbon',   badge:'hot',        name:'Carbon Rear Diffuser',              sub:'Fits RS3 8Y · 2021+',              price:349.99, img:'images/audi-carbon-rear-diffuser-primary.png', extra:['images/audi-carbon-rear-diffuser-secondary.png'] },
+  { id:'a5', make:'audi', cat:'carbon',   badge:'instock',    name:'Carbon Trunk Spoiler',              sub:'Fits A5/S5 Coupe B9 · 2017+',     price:279.99, img:'images/audi-carbon-trunk-spoiler-primary.png', extra:['images/audi-carbon-trunk-spoiler-secondary.png'] },
+  { id:'a6', make:'audi', cat:'exhaust',  badge:'bestseller', name:'Cat-Back Valved Exhaust',           sub:'Fits S4/S5 3.0T B9 · 2018+',      price:1749.99,img:'images/audi-catback-valved-exhaust-primary.png', extra:['images/audi-catback-valved-exhaust-secondary.png'] },
+  { id:'a7', make:'audi', cat:'exhaust',  badge:'instock',    name:'Titanium Quad-Tip Exhaust',         sub:'Fits RS3 2.5T 8Y · 2021+',        price:1299.99,img:'images/audi-titanium-quad-tip-exhaust-primary.png', extra:['images/audi-titanium-quad-tip-exhaust-secondary.png'] },
+  { id:'a8', make:'audi', cat:'downpipe', badge:'hot',        name:'High-Flow Catted Downpipe',         sub:'Fits S4/S5 3.0T B9 · 2018+',      price:499.99, img:'images/audi-high-flow-catted-downpipe-primary.png', extra:['images/audi-high-flow-catted-downpipe-secondary.png'] },
+  { id:'a9', make:'audi', cat:'downpipe', badge:'instock',    name:'Catless Downpipe',                  sub:'Fits RS3 2.5T 8Y · 2021+ (Race)', price:379.99, img:'images/audi-catless-downpipe-primary.png', extra:['images/audi-catless-downpipe-secondary.png'] },
+  { id:'a10',make:'audi', cat:'intake',   badge:'bestseller', name:'Cold Air Intake System',            sub:'Fits A4/S4 B9 2.0T/3.0T · 2017+', price:399.99, img:'images/audi-cold-air-intake-primary.png', extra:['images/audi-cold-air-intake-secondary.png'] },
+  { id:'a11',make:'audi', cat:'intake',   badge:'instock',    name:'Performance Air Filter Upgrade',    sub:'Fits A3/S3/RS3 8V/8Y',            price:129.99, img:'images/audi-performance-air-filter-primary.png', extra:['images/audi-performance-air-filter-secondary.png'] },
+  { id:'a12',make:'audi', cat:'wheel',    badge:'instock',    name:'19" Flow-Forged Alloy Wheels',      sub:'Fits A4/S4/RS4 B9 · Set of 4',    price:1299.99,img:'images/audi-alloy-wheels-primary.png', extra:['images/audi-alloy-wheels-secondary.png'] },
+  { id:'a13',make:'audi', cat:'steering', badge:'bestseller', name:'Alcantara RS Sport Steering Wheel', sub:'B9 A4, S4, RS4, A5, Q5 (confirm with VIN)', price:1099.99, img:'images/audi-alcantara-rs-steering-primary.png', extra:['images/audi-alcantara-rs-steering-secondary.png'] },
+
+  { id:'b1', make:'bmw',  cat:'grille',   badge:'bestseller', name:'M3 Competition Kidney Grille',      sub:'Fits M3 G80 · M4 G82/G83 · 2021+',price:389.99, img:'images/bmw-m3-competition-kidney-grille-primary.png', extra:['images/bmw-m3-competition-kidney-grille-secondary.png'] },
+  { id:'b2', make:'bmw',  cat:'grille',   badge:'hot',        name:'M Performance Gloss Black Grille',  sub:'Fits 3 Series G20 · 2019–2024',   price:319.99, img:'images/bmw-m-performance-gloss-black-grille-primary.png', extra:['images/bmw-m-performance-gloss-black-grille-secondary.png'] },
+  { id:'b3', make:'bmw',  cat:'carbon',   badge:'bestseller', name:'Carbon Fibre Mirror Caps',          sub:'Fits M3 G80 / M4 G82 · 2021+',   price:169.99, img:'images/bmw-carbon-mirror-caps-primary.png', extra:['images/bmw-carbon-mirror-caps-secondary.png'] },
+  { id:'b4', make:'bmw',  cat:'carbon',   badge:'instock',    name:'Carbon Trunk Spoiler',              sub:'Fits 3 Series G20 / M3 G80',      price:449.99, img:'images/bmw-carbon-rear-boot-spoiler-primary.png', extra:['images/bmw-carbon-rear-boot-spoiler-secondary.png'] },
+  { id:'b5', make:'bmw',  cat:'carbon',   badge:'hot',        name:'Carbon Front Splitter Lip',         sub:'Fits M3 G80 / M4 G82 · 2021+',   price:349.99, img:'images/bmw-carbon-front-splitter-primary.png', extra:['images/bmw-carbon-front-splitter-secondary.png'] },
+  { id:'b6', make:'bmw',  cat:'exhaust',  badge:'bestseller', name:'M3/M4 Valved Cat-Back Exhaust',     sub:'Fits M3 G80 · M4 G82 · S58 3.0T', price:2199.99,img:'images/bmw-m3-m4-valved-catback-exhaust-primary.png', extra:['images/bmw-m3-m4-valved-catback-exhaust-secondary.png'] },
+  { id:'b7', make:'bmw',  cat:'exhaust',  badge:'instock',    name:'N55 Titanium Axle-Back Exhaust',    sub:'Fits 335i/435i F30/F32 · 2012–18', price:899.99, img:'images/bmw-n55-titanium-axle-back-exhaust-primary.png', extra:['images/bmw-n55-titanium-axle-back-exhaust-secondary.png'] },
+  { id:'b8', make:'bmw',  cat:'downpipe', badge:'bestseller', name:'S58 High-Flow Catted Downpipes',    sub:'Fits M3 G80 / M4 G82 · 2021+',   price:749.99, img:'images/bmw-s58-high-flow-catted-downpipes-primary.png', extra:['images/bmw-s58-high-flow-catted-downpipes-secondary.png'] },
+  { id:'b9', make:'bmw',  cat:'downpipe', badge:'instock',    name:'N55 Catless Downpipe',              sub:'Fits 335i/435i F-Chassis (Race)', price:449.99, img:'images/bmw-n55-catless-downpipe-primary.png', extra:['images/bmw-n55-catless-downpipe-secondary.png'] },
+  { id:'b10',make:'bmw',  cat:'intake',   badge:'hot',        name:'S58 Cold Air Intake System',        sub:'Fits M3 G80 / M4 G82 · 2021+',   price:699.99, img:'images/bmw-s58-cold-air-intake-primary.png', extra:['images/bmw-s58-cold-air-intake-secondary.png'] },
+  { id:'b11',make:'bmw',  cat:'intake',   badge:'instock',    name:'N55 Performance Intake',            sub:'Fits 335i/435i/M235i F-Chassis',  price:399.99, img:'images/bmw-n55-performance-intake-primary.png', extra:['images/bmw-n55-performance-intake-secondary.png'] },
+  { id:'b12',make:'bmw',  cat:'wheel',    badge:'instock',    name:'19" Forged Alloy Wheels — Set of 4',sub:'Fits M3 G80 / M4 G82',           price:1799.99,img:'images/bmw-19-forged-alloy-wheels-primary.png', extra:['images/bmw-19-forged-alloy-wheels-secondary.png'] },
+  { id:'b13',make:'bmw',  cat:'steering', badge:'bestseller', name:'Alcantara M Performance Steering Wheel', sub:'G20, G22, G80, G82 (VIN at order)', price:1199.99, img:'images/bmw-alcantara-m-performance-steering-primary.png', extra:['images/bmw-alcantara-m-performance-steering-secondary.png'] },
+
+  { id:'m1', make:'mercedes', cat:'grille',   badge:'bestseller', name:'AMG Panamericana Front Grille',   sub:'Fits C63 AMG W205 · 2015–2021',   price:469.99, img:'images/mercedes-amg-panamericana-grille-primary.png', extra:['images/mercedes-amg-panamericana-grille-secondary.png'] },
+  { id:'m2', make:'mercedes', cat:'grille',   badge:'hot',        name:'E63 AMG Diamond Radiator Grille', sub:'Fits E-Class W213 · 2016–2023',   price:429.99, img:'images/mercedes-e63-diamond-radiator-grille-primary.png', extra:['images/mercedes-e63-diamond-radiator-grille-secondary.png'] },
+  { id:'m3', make:'mercedes', cat:'carbon',   badge:'bestseller', name:'AMG Carbon Fibre Mirror Caps',    sub:'Fits C/E/S-Class W205/W213/W222', price:189.99, img:'images/mercedes-amg-carbon-mirror-caps-primary.png', extra:['images/mercedes-amg-carbon-mirror-caps-secondary.png'] },
+  { id:'m4', make:'mercedes', cat:'carbon',   badge:'instock',    name:'AMG Carbon Rear Diffuser',        sub:'Fits C63 AMG W205 · 2015–2021',   price:549.99, img:'images/mercedes-amg-carbon-rear-diffuser-primary.png', extra:['images/mercedes-amg-carbon-rear-diffuser-secondary.png'] },
+  { id:'m5', make:'mercedes', cat:'carbon',   badge:'hot',        name:'AMG Carbon Trunk Spoiler',        sub:'Fits C-Class W206 · 2022+',       price:399.99, img:'images/mercedes-amg-carbon-trunk-spoiler-primary.png', extra:['images/mercedes-amg-carbon-trunk-spoiler-secondary.png'] },
+  { id:'m6', make:'mercedes', cat:'exhaust',  badge:'bestseller', name:'C63 AMG Valved Cat-Back Exhaust', sub:'Fits C63/C63S AMG W205 · M177 V8',price:2499.99,img:'images/mercedes-c63-amg-valved-catback-exhaust-primary.png', extra:['images/mercedes-c63-amg-valved-catback-exhaust-secondary.png'] },
+  { id:'m7', make:'mercedes', cat:'exhaust',  badge:'instock',    name:'A45 AMG Titanium Exhaust Tips',   sub:'Fits A45/A45S AMG W177 · 2019+',  price:299.99, img:'images/mercedes-a45-amg-titanium-exhaust-tips-primary.png', extra:['images/mercedes-a45-amg-titanium-exhaust-tips-secondary.png'] },
+  { id:'m8', make:'mercedes', cat:'downpipe', badge:'hot',        name:'M177 High-Flow Catted Downpipes', sub:'Fits C63/E63 AMG · M177 V8',      price:899.99, img:'images/mercedes-m177-high-flow-catted-downpipes-primary.png', extra:['images/mercedes-m177-high-flow-catted-downpipes-secondary.png'] },
+  { id:'m9', make:'mercedes', cat:'downpipe', badge:'instock',    name:'M139 Catless Downpipe',           sub:'Fits A45S/CLA45S AMG · 2020+',    price:499.99, img:'images/mercedes-m139-catless-downpipe-primary.png', extra:['images/mercedes-m139-catless-downpipe-secondary.png'] },
+  { id:'m10',make:'mercedes', cat:'intake',   badge:'bestseller', name:'AMG Cold Air Intake Kit',         sub:'Fits C63 AMG W205 · M177 4.0T',   price:649.99, img:'images/mercedes-amg-cold-air-intake-kit-primary.png', extra:['images/mercedes-amg-cold-air-intake-kit-secondary.png'] },
+  { id:'m11',make:'mercedes', cat:'intake',   badge:'instock',    name:'A45 AMG Performance Intake',      sub:'Fits A45S AMG W177 · M139 2.0T',  price:449.99, img:'images/mercedes-a45-amg-performance-intake-primary.png', extra:['images/mercedes-a45-amg-performance-intake-secondary.png'] },
+  { id:'m12',make:'mercedes', cat:'wheel',    badge:'instock',    name:'19" AMG Alloy Wheels — Set of 4', sub:'Fits C/E Class AMG · W205/W213',  price:1599.99,img:'images/mercedes-19-amg-alloy-wheels-primary.png', extra:['images/mercedes-19-amg-alloy-wheels-secondary.png'] },
+  { id:'m13',make:'mercedes', cat:'steering', badge:'bestseller', name:'Alcantara AMG Performance Steering Wheel', sub:'W205, W213, C253, X253 (VIN at order)', price:1149.99, img:'images/mercedes-alcantara-amg-performance-steering-primary.png', extra:['images/mercedes-alcantara-amg-performance-steering-secondary.png'] },
+
+  /* Valved / sport exhausts: each `img` is a unique Unsplash still (tips, rear, or hardware), matched by marque. */
+  { id:'x1',  make:'bmw',      cat:'exhaust', badge:'bestseller', name:'2019–2023 X5/X6 M50i Valved Sport Exhaust',     sub:'G05/G06, M50i, valved',                          price:2499.99, fromPrice:true, reviews:0,  rating:5, img:'images/bmw-x5-x6-m50i-valved-sport-exhaust-primary.png', extra:['images/bmw-x5-x6-m50i-valved-sport-exhaust-secondary.png'] },
+  { id:'x2',  make:'bmw',      cat:'exhaust', badge: undefined,  name:'2019+ M8 Valved Sport Exhaust',                sub:'F91, F92, F93',                                price:1749.99, fromPrice:true, reviews:0,  rating:5, img:'images/bmw-m8-valved-sport-exhaust-primary.png', extra:['images/bmw-m8-valved-sport-exhaust-secondary.png'] },
+  { id:'x3',  make:'mercedes', cat:'exhaust', badge:'bestseller', name:'2024+ CLE450 / CLE53 AMG Valved Exhaust',  sub:'C236, A236',                                    price:2499.99, fromPrice:true, reviews:3,  rating:5, img:'images/mercedes-cle450-cle53-amg-valved-exhaust-primary.png', extra:['images/mercedes-cle450-cle53-amg-valved-exhaust-secondary.png'] },
+  { id:'x4',  make:'bmw',      cat:'exhaust', badge:'bestseller', name:'2021+ M3 / M4 Valved Sport Exhaust',        sub:'G80, G82, G83, S58',                         price:1749.99, fromPrice:true, reviews:3,  rating:5, img:'images/bmw-m3-m4-valved-sport-exhaust-primary.png', extra:['images/bmw-m3-m4-valved-sport-exhaust-secondary.png'] },
+  { id:'x5',  make:'bmw',      cat:'exhaust', badge: undefined,  name:'2019+ X5M / X6M Valved Sport Exhaust',        sub:'F95, F96',                                      price:2499.99, fromPrice:true, reviews:1,  rating:5, img:'images/bmw-x5m-x6m-valved-sport-exhaust-primary.png', extra:['images/bmw-x5m-x6m-valved-sport-exhaust-secondary.png'] },
+  { id:'x6',  make:'bmw',      cat:'exhaust', badge:'bestseller', name:'2021+ 2 Series Valved Sport Exhaust',         sub:'G42',                                             price:1749.99, fromPrice:true, reviews:1,  rating:5, img:'images/bmw-2-series-g42-valved-sport-exhaust-primary.png', extra:['images/bmw-2-series-g42-valved-sport-exhaust-secondary.png'] },
+  { id:'x7',  make:'audi',     cat:'exhaust', badge: undefined,  name:'2017–2023 R8 V10 Valved Sport Exhaust',      sub:'Gen 2, MK2',                                   price:2499.99, fromPrice:true, reviews:1,  rating:5, img:'images/audi-r8-v10-valved-sport-exhaust-primary.png', extra:['images/audi-r8-v10-valved-sport-exhaust-secondary.png'] },
+  { id:'x8',  make:'bmw',      cat:'exhaust', badge: undefined,  name:'2018–2023 M5 Valved Sport Exhaust',            sub:'F90',                                             price:1749.99, fromPrice:true, reviews:1,  rating:5, img:'images/bmw-m5-f90-valved-sport-exhaust-primary.png', extra:['images/bmw-m5-f90-valved-sport-exhaust-secondary.png'] },
+  { id:'x9',  make:'audi',     cat:'exhaust', badge: undefined,  name:'2019+ SQ7 / SQ8 / RSQ8 Resonator Delete Pipes', sub:'4M, 4M.5',                                      price:999.99,  fromPrice:true, reviews:0,  rating:5, img:'images/audi-sq7-sq8-rsq8-resonator-delete-primary.png', extra:['images/audi-sq7-sq8-rsq8-resonator-delete-secondary.png'] },
+  { id:'x10', make:'bmw',      cat:'exhaust', badge: undefined,  name:'2019+ 330i / 430i Valved Sport Exhaust',       sub:'G20, G22, G23, G26',                        price:1749.99, fromPrice:true, reviews:0,  rating:5, img:'images/bmw-330i-430i-valved-sport-exhaust-primary.png', extra:['images/bmw-330i-430i-valved-sport-exhaust-secondary.png'] },
+  { id:'x11', make:'audi',     cat:'exhaust', badge: undefined,  name:'2019+ RS6 / RS7 Valved Sport Exhaust',        sub:'C8',                                              price:2499.99, fromPrice:true, reviews:1,  rating:5, img:'images/audi-rs6-rs7-valved-sport-exhaust-primary.png', extra:['images/audi-rs6-rs7-valved-sport-exhaust-secondary.png'] },
+  { id:'x12', make:'bmw',      cat:'exhaust', badge:'bestseller', name:'2016–2022 750i Valved Sport Exhaust',         sub:'G11, G12',                                    price:2499.99, fromPrice:true, reviews:2,  rating:5, img:'images/bmw-750i-g11-g12-valved-sport-exhaust-primary.png', extra:['images/bmw-750i-g11-g12-valved-sport-exhaust-secondary.png'] },
+  { id:'x13', make:'bmw',      cat:'exhaust', badge: undefined,  name:'2015–2018 X5M / X6M Valved Sport Exhaust',     sub:'F85, F86',                                    price:2499.99, fromPrice:true, reviews:2,  rating:5, img:'images/bmw-f85-f86-x5m-x6m-valved-sport-exhaust-primary.png', extra:['images/bmw-f85-f86-x5m-x6m-valved-sport-exhaust-secondary.png'] },
+  { id:'x14', make:'bmw',      cat:'exhaust', badge:'bestseller', name:'2025+ M5 Valved Sport Exhaust',                sub:'G90, G99',                                    price:2499.99, fromPrice:true, reviews:1,  rating:5, img:'images/bmw-m5-g90-g99-valved-sport-exhaust-primary.png', extra:['images/bmw-m5-g90-g99-valved-sport-exhaust-secondary.png'] },
+  { id:'x15', make:'bmw',      cat:'exhaust', badge: undefined,  name:'2019+ X5 / X6 Valved Sport Exhaust (non-M)',  sub:'G05, G06',                                     price:2499.99, fromPrice:true, reviews:1,  rating:5, img:'images/bmw-g05-g06-x5-x6-valved-sport-exhaust-primary.png', extra:['images/bmw-g05-g06-x5-x6-valved-sport-exhaust-secondary.png'] },
+  { id:'x16', make:'bmw',      cat:'exhaust', badge: undefined,  name:'2019+ M340i / M440i Valved Sport Exhaust',    sub:'G20, G22, G23, G26',                        price:2499.99, fromPrice:true, reviews:1,  rating:5, img:'images/bmw-m340i-m440i-valved-sport-exhaust-primary.png', extra:['images/bmw-m340i-m440i-valved-sport-exhaust-secondary.png'] },
+  { id:'x17', make:'mercedes', cat:'exhaust', badge: undefined,  name:'2016–2022 E400 / E450 / E43 AMG Exhaust',    sub:'W213',                                            price:2499.99, fromPrice:true, reviews:0,  rating:5, img:'images/mercedes-e400-e450-e43-amg-exhaust-primary.png', extra:['images/mercedes-e400-e450-e43-amg-exhaust-secondary.png'] },
+  { id:'x18', make:'audi',     cat:'exhaust', badge: undefined,  name:'2019+ RSQ8 Valved Sport Exhaust',             sub:'4M, 4K8',                                      price:2499.99, fromPrice:true, reviews:0,  rating:5, img:'images/audi-rsq8-valved-sport-exhaust-primary.png', extra:['images/audi-rsq8-valved-sport-exhaust-secondary.png'] },
+  { id:'x19', make:'mercedes', cat:'exhaust', badge: undefined,  name:'2015–2023 C43 AMG Valved Sport Exhaust',     sub:'W205',                                            price:2499.99, fromPrice:true, reviews:1,  rating:5, img:'images/mercedes-c43-amg-valved-sport-exhaust-primary.png', extra:['images/mercedes-c43-amg-valved-sport-exhaust-secondary.png'] },
+  { id:'x20', make:'bmw',      cat:'exhaust', badge: undefined,  name:'2019+ 220i / 228i Valved Sport Exhaust',       sub:'F44',                                             price:1749.99, fromPrice:true, reviews:2,  rating:4.5, img:'images/bmw-220i-228i-f44-valved-sport-exhaust-primary.png', extra:['images/bmw-220i-228i-f44-valved-sport-exhaust-secondary.png'] }
+
+];
+
+/* ─── CART ────────────────────────────────────── */
+var CART_KEY = 'velox_cart_v3';
+
+function loadCart() {
+  try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+  catch(e) { return []; }
+}
+function saveCart(cart) { localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+
+function cartCount() {
+  return loadCart().reduce(function(n,i){ return n + i.qty; }, 0);
+}
+function cartTotal() {
+  return loadCart().reduce(function(sum, item) {
+    var p = PRODUCTS.find(function(x){ return x.id === item.id; });
+    return sum + (p ? p.price * item.qty : 0);
+  }, 0);
+}
+
+function addToCart(id) {
+  var cart = loadCart();
+  var idx = cart.findIndex(function(i){ return i.id === id; });
+  if (idx > -1) { cart[idx].qty += 1; } else { cart.push({ id:id, qty:1 }); }
+  saveCart(cart);
+  updateCartBadge();
+  renderCartDrawer();
+  var p = PRODUCTS.find(function(x){ return x.id === id; });
+  if (p) showToast(p.name + ' added to cart');
+  openCart();
+}
+
+function removeFromCart(id) {
+  saveCart(loadCart().filter(function(i){ return i.id !== id; }));
+  updateCartBadge();
+  renderCartDrawer();
+}
+
+function changeQty(id, delta) {
+  var cart = loadCart();
+  var idx = cart.findIndex(function(i){ return i.id === id; });
+  if (idx === -1) return;
+  var next = cart[idx].qty + delta;
+  if (next < 1) {
+    removeFromCart(id);
+    return;
+  }
+  cart[idx].qty = next;
+  saveCart(cart);
+  updateCartBadge();
+  renderCartDrawer();
+}
+
+window.addToCart     = addToCart;
+window.removeFromCart = removeFromCart;
+window.changeQty     = changeQty;
+
+function updateCartBadge() {
+  var count = cartCount();
+  document.querySelectorAll('.cart-badge').forEach(function(el) {
+    el.textContent = count;
+    el.style.display = count > 0 ? 'flex' : 'none';
+  });
+}
+
+function renderCartDrawer() {
+  var cart  = loadCart();
+  var body  = document.getElementById('cart-body');
+  var foot  = document.getElementById('cart-foot');
+  var totEl = document.getElementById('cart-total');
+  if (!body) return;
+
+  if (cart.length === 0) {
+    body.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 01-8 0"/></svg></div><p>Your cart is empty.</p><a class="btn sm" href="shop.html">Browse Parts</a></div>';
+    if (foot) foot.style.display = 'none';
+    return;
+  }
+
+  body.innerHTML = cart.map(function(item) {
+    var p = PRODUCTS.find(function(x){ return x.id === item.id; });
+    if (!p) return '';
+    return '<div class="cart-item">'
+      + '<img class="cart-item-img" src="' + p.img + '" alt="' + p.name + '" loading="lazy">'
+      + '<div class="cart-item-info">'
+        + '<div class="cart-item-name">' + p.name + '</div>'
+        + '<div class="cart-item-sub">' + p.sub + '</div>'
+        + '<div class="cart-item-price">$'
+        + (p.price * item.qty).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}) + '</div>'
+        + '<div class="cart-item-controls">'
+          + '<button class="qty-btn" onclick="changeQty(\'' + p.id + '\',-1)">−</button>'
+          + '<span class="qty-num">' + item.qty + '</span>'
+          + '<button class="qty-btn" onclick="changeQty(\'' + p.id + '\',1)">+</button>'
+          + '<button class="cart-remove-btn" onclick="removeFromCart(\'' + p.id + '\')">Remove</button>'
+        + '</div>'
+      + '</div>'
+    + '</div>';
+  }).join('');
+
+  if (foot) {
+    foot.style.display = '';
+    if (totEl) totEl.textContent = '$' + cartTotal().toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+}
+
+function openCart()  {
+  var d = document.getElementById('cart-drawer'), o = document.getElementById('cart-overlay');
+  if (d) d.classList.add('is-open');
+  if (o) o.classList.add('is-visible');
+  document.body.classList.add('cart-open');
+  renderCartDrawer();
+}
+function closeCart() {
+  var d = document.getElementById('cart-drawer'), o = document.getElementById('cart-overlay');
+  var wasOpen = d && d.classList.contains('is-open');
+  if (d) d.classList.remove('is-open');
+  if (o) o.classList.remove('is-visible');
+  document.body.classList.remove('cart-open');
+  if (wasOpen) {
+    var btn = document.getElementById('cart-btn');
+    if (btn && typeof btn.focus === 'function') btn.focus();
+  }
+}
+
+/* ─── TOAST ───────────────────────────────────── */
+var _tt = null;
+function showToast(msg) {
+  var el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(_tt);
+  _tt = setTimeout(function(){ el.classList.remove('show'); }, 3000);
+}
+
+/* ─── BADGE HTML ──────────────────────────────── */
+function badgeHtml(badge) {
+  if (!badge) return '';
+  var labels = { bestseller:'BEST SELLER', instock:'In stock', hot:'High demand' };
+  var classes = { bestseller:'badge-bestseller', instock:'badge-instock', hot:'badge-hot' };
+  return '<div class="pcard-badges"><span class="badge ' + (classes[badge]||'') + '">' + (labels[badge]||badge) + '</span></div>';
+}
+
+/* ─── PRODUCT CARDS ───────────────────────────── */
+function makeName(make) { return make === 'mercedes' ? 'Mercedes' : make.charAt(0).toUpperCase() + make.slice(1); }
+
+function pcardPriceHtml(p) {
+  var n = p.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var from = p.fromPrice ? 'From ' : '';
+  return '<span class="pcard-price' + (p.fromPrice ? ' pcard-price--from' : '') + '">'
+    + from + '<span class="pcard-price-num">$' + n + '</span> <span class="pcard-price-curr">USD</span></span>';
+}
+
+function pcardReviewsHtml(p) {
+  if (p.reviews == null) return '';
+  var r = p.rating != null ? Number(p.rating) : 5;
+  var on = Math.round(r);
+  var s = '<div class="pcard-rating" aria-label="Customer rating ' + r + ' out of 5, ' + p.reviews + ' reviews">'
+    + '<span class="pcard-stars" aria-hidden="true">';
+  for (var i = 1; i <= 5; i += 1) {
+    s += '<span class="pcard-star' + (i <= on ? ' is-on' : '') + '">★</span>';
+  }
+  s += '</span> <span class="pcard-rev-count">(' + p.reviews + ')</span></div>';
+  return s;
+}
+
+function cardHtml(p) {
+  var safeAria = p.name.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  var photos = productPhotoUrls(p);
+  var photosEnc = encodeURIComponent(JSON.stringify(photos));
+  var thumbRow = '';
+  if (photos.length > 1) {
+    thumbRow += '<div class="pcard-thumb-row" role="tablist" aria-label="Alternate photos for ' + safeAria + '">';
+    photos.forEach(function (url, idx) {
+      var sep = url.indexOf('?') >= 0 ? '&' : '?';
+      var tsrc = url + sep + 'w=200&auto=format&fit=crop&q=78';
+      if (url.indexOf('images.pexels.com') !== -1) tsrc = url + (url.indexOf('?') >= 0 ? '&' : '?') + 'w=200&h=200&auto=compress&cs=tinysrgb&fit=crop';
+      thumbRow += '<button type="button" class="pcard-thumb' + (idx === 0 ? ' is-active' : '') + '" role="tab" aria-selected="' + (idx === 0 ? 'true' : 'false') + '" data-idx="' + idx + '" tabindex="' + (idx === 0 ? '0' : '-1') + '"><img src="' + tsrc + '" alt="" loading="lazy"></button>';
+    });
+    thumbRow += '</div>';
+  }
+  var stockRow = (p.badge === 'instock' || p.badge === 'bestseller') ? '<div class="pcard-stock">In stock</div>' : '';
+  return '<div class="pcard' + (p.cat === 'exhaust' ? ' pcard--exhaust' : '') + '" data-make="' + p.make + '" data-cat="' + p.cat + '" data-photos-enc="' + photosEnc + '">'
+    + '<div class="pcard-img-wrap" role="button" tabindex="0" aria-label="Enlarge photo gallery: ' + safeAria + '">'
+      + '<img class="pcard-hero-img" src="' + photos[0] + '" alt="' + p.name + '" loading="lazy">'
+      + badgeHtml(p.badge)
+      + thumbRow
+      + '<div class="pcard-quick"><button type="button" class="btn-add" data-cart-id="' + p.id + '">Add to cart</button></div>'
+    + '</div>'
+    + '<div class="pcard-body">'
+      + stockRow
+      + '<span class="pcard-make">' + makeName(p.make) + '</span>'
+      + '<h3 class="pcard-name">' + p.name + '</h3>'
+      + pcardReviewsHtml(p)
+      + '<p class="pcard-sub">' + p.sub + '</p>'
+      + '<div class="pcard-foot">'
+        + pcardPriceHtml(p)
+        + '<button type="button" class="btn-add sm" data-cart-id="' + p.id + '">Add to cart</button>'
+      + '</div>'
+    + '</div>'
+  + '</div>';
+}
+
+function renderProducts(makeFilter, catFilter) {
+  var grid = document.getElementById('product-grid');
+  var noRes = document.getElementById('no-results');
+  if (!grid) return;
+
+  var filtered = PRODUCTS.filter(function(p) {
+    return (makeFilter === 'all' || p.make === makeFilter)
+        && (catFilter  === 'all' || p.cat  === catFilter);
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    if (noRes) noRes.style.display = '';
+    return;
+  }
+  if (noRes) noRes.style.display = 'none';
+  grid.innerHTML = filtered.map(cardHtml).join('');
+}
+
+function renderFeatured() {
+  var grid = document.getElementById('featured-grid');
+  if (!grid) return;
+  var makes = ['audi', 'bmw', 'mercedes'];
+  var html = '<div class="featured-rail" role="region" aria-label="Featured parts by marque">';
+  makes.forEach(function(make) {
+    var pick = PRODUCTS.filter(function(p) {
+      return p.make === make && p.badge === 'bestseller';
+    });
+    if (pick.length < 4) {
+      pick = PRODUCTS.filter(function(p) { return p.make === make; }).slice(0, 4);
+    } else {
+      pick = pick.slice(0, 4);
+    }
+    html += '<section class="featured-col" data-make="' + make + '" aria-label="' + makeName(make) + ' picks">'
+      + '<header class="featured-col-head"><span class="featured-col-eyebrow">Featured</span>'
+      + '<h3 class="featured-col-title">' + makeName(make) + '</h3>'
+      + '<p class="featured-col-desc">Every photo in this column is ' + makeName(make) + '.</p></header>'
+      + '<div class="featured-col-grid">' + pick.map(cardHtml).join('') + '</div></section>';
+  });
+  html += '</div>';
+  grid.innerHTML = html;
+}
+
+/* ─── SHOP CHROME (breadcrumbs + category hero) ─ */
+function updateShopChrome(activeMake, activeCat) {
+  var here = document.getElementById('shop-bc-here');
+  var title = document.getElementById('shop-hero-title');
+  var lead = document.getElementById('shop-hero-lead');
+  var bullets = document.getElementById('shop-cat-bullets');
+  if (!here) return;
+  var catNames = { all: 'Shop', grille: 'Grilles', carbon: 'Carbon Fibre', exhaust: 'Exhausts', downpipe: 'Downpipes', intake: 'Intakes', wheel: 'Wheels', steering: 'Steering Wheels' };
+  if (activeCat === 'all') {
+    here.textContent = activeMake === 'all' ? 'Shop' : makeName(activeMake) + ' — all parts';
+  } else {
+    var cn = catNames[activeCat] || 'Shop';
+    here.textContent = (activeMake === 'all' ? '' : makeName(activeMake) + ' · ') + cn;
+  }
+  if (activeCat === 'exhaust' && title && lead) {
+    title.textContent = 'Exhausts';
+    lead.textContent = 'Valved and cat-back hardware for Audi, BMW, and Mercedes. Chassis and trim are confirmed before shipment. Contact us for a fitment check.';
+    if (bullets) bullets.hidden = false;
+  } else if (title && lead) {
+    title.innerHTML = 'Find your <span class="page-hero-accent">upgrade.</span>';
+    lead.textContent = 'Filter by brand and category to find the exact part for your car.';
+    if (bullets) bullets.hidden = true;
+  }
+}
+
+/* ─── FILTER PILLS ────────────────────────────── */
+function initFilters() {
+  var pills = document.querySelectorAll('.fpill');
+  if (!pills.length) return;
+
+  var params = new URLSearchParams(window.location.search);
+  var activeMake = params.get('make') || 'all';
+  var activeCat  = params.get('cat')  || 'all';
+
+  pills.forEach(function(pill) {
+    if (pill.dataset.make !== undefined) pill.classList.toggle('active', pill.dataset.make === activeMake);
+    if (pill.dataset.cat  !== undefined) pill.classList.toggle('active', pill.dataset.cat  === activeCat);
+  });
+
+  renderProducts(activeMake, activeCat);
+  updateShopChrome(activeMake, activeCat);
+
+  pills.forEach(function(pill) {
+    pill.addEventListener('click', function() {
+      if (pill.dataset.make !== undefined) {
+        activeMake = pill.dataset.make;
+        document.querySelectorAll('.fpill[data-make]').forEach(function(p){ p.classList.remove('active'); });
+        pill.classList.add('active');
+      }
+      if (pill.dataset.cat !== undefined) {
+        activeCat = pill.dataset.cat;
+        document.querySelectorAll('.fpill[data-cat]').forEach(function(p){ p.classList.remove('active'); });
+        pill.classList.add('active');
+      }
+      renderProducts(activeMake, activeCat);
+      updateShopChrome(activeMake, activeCat);
+    });
+  });
+
+  if (window.location.hash === '#catalog-filters') {
+    var anchor = document.getElementById('catalog-filters');
+    if (anchor) {
+      requestAnimationFrame(function () {
+        anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  }
+}
+
+/* ─── MOBILE NAV ──────────────────────────────── */
+function initMobileNav() {
+  var toggle = document.getElementById('nav-toggle');
+  var nav    = document.getElementById('mobile-nav');
+  if (!toggle || !nav) return;
+
+  toggle.addEventListener('click', function() {
+    var isOpen = document.body.classList.toggle('nav-open');
+    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    nav.classList.toggle('is-open', isOpen);
+  });
+
+  nav.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      document.body.classList.remove('nav-open');
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+
+/* ─── CART BINDINGS ───────────────────────────── */
+function initCart() {
+  if (!window._veloxCartAddDelegation) {
+    window._veloxCartAddDelegation = true;
+    document.addEventListener('click', function (e) {
+      var addBtn = e.target.closest('.btn-add[data-cart-id]');
+      if (!addBtn) return;
+      var pid = addBtn.getAttribute('data-cart-id');
+      if (!pid) return;
+      e.preventDefault();
+      e.stopPropagation();
+      addToCart(pid);
+    });
+  }
+  document.querySelectorAll('#cart-btn, #mobile-cart-btn').forEach(function(btn) {
+    if (btn) btn.addEventListener('click', openCart);
+  });
+  var cb = document.getElementById('cart-close');
+  if (cb) cb.addEventListener('click', closeCart);
+  var ov = document.getElementById('cart-overlay');
+  if (ov) ov.addEventListener('click', closeCart);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (document.body.classList.contains('lightbox-open')) return;
+    if (document.body.classList.contains('cart-open')) closeCart();
+  });
+  updateCartBadge();
+}
+
+/* ─── PRODUCT IMAGE LIGHTBOX ──────────────────── */
+function ensureImgLightbox() {
+  if (document.getElementById('img-lightbox')) return;
+  var root = document.createElement('div');
+  root.id = 'img-lightbox';
+  root.className = 'img-lightbox';
+  root.setAttribute('role', 'dialog');
+  root.setAttribute('aria-modal', 'true');
+  root.setAttribute('aria-hidden', 'true');
+  root.innerHTML = ''
+    + '<div class="img-lightbox-backdrop" data-close="1"></div>'
+    + '<div class="img-lightbox-panel">'
+      + '<button type="button" class="img-lightbox-close" data-close="1" aria-label="Close preview">&times;</button>'
+      + '<div class="img-lightbox-view">'
+      + '<button type="button" class="img-lightbox-nav img-lightbox-prev" id="img-lightbox-prev" aria-label="Previous photo">&lsaquo;</button>'
+      + '<img class="img-lightbox-img" id="img-lightbox-img" src="" alt="">'
+      + '<button type="button" class="img-lightbox-nav img-lightbox-next" id="img-lightbox-next" aria-label="Next photo">&rsaquo;</button>'
+      + '</div>'
+      + '<div class="img-lightbox-thumbs" id="img-lightbox-thumbs" hidden></div>'
+      + '<p class="img-lightbox-count" id="img-lightbox-count" hidden></p>'
+      + '<div class="img-lightbox-meta">'
+        + '<span class="img-lightbox-make" id="img-lightbox-make"></span>'
+        + '<h3 class="img-lightbox-title" id="img-lightbox-title"></h3>'
+        + '<p class="img-lightbox-sub" id="img-lightbox-sub"></p>'
+      + '</div>'
+    + '</div>';
+  document.body.appendChild(root);
+
+  var lbReturnFocus = null;
+  var lbUrls = [];
+  var lbIdx = 0;
+
+  function hiResUrl(url) {
+    try {
+      var u = new URL(url, window.location.href);
+      if (u.hostname.indexOf('images.unsplash.com') !== -1) {
+        u.searchParams.set('w', '1600');
+        u.searchParams.set('auto', 'format');
+        u.searchParams.set('fit', 'max');
+        u.searchParams.set('q', '88');
+        return u.toString();
+      }
+      if (u.hostname.indexOf('images.pexels.com') !== -1) {
+        u.searchParams.set('w', '1400');
+        u.searchParams.set('auto', 'compress');
+        u.searchParams.set('cs', 'tinysrgb');
+        return u.toString();
+      }
+    } catch (err) { /* ignore */ }
+    return url;
+  }
+
+  function renderLbThumbs() {
+    var bar = document.getElementById('img-lightbox-thumbs');
+    var cnt = document.getElementById('img-lightbox-count');
+    var prev = document.getElementById('img-lightbox-prev');
+    var next = document.getElementById('img-lightbox-next');
+    if (!bar || !cnt) return;
+    if (lbUrls.length <= 1) {
+      bar.innerHTML = '';
+      bar.hidden = true;
+      cnt.hidden = true;
+      if (prev) prev.style.visibility = 'hidden';
+      if (next) next.style.visibility = 'hidden';
+      return;
+    }
+    bar.hidden = false;
+    cnt.hidden = false;
+    cnt.textContent = 'Photo ' + (lbIdx + 1) + ' of ' + lbUrls.length;
+    if (prev) prev.style.visibility = 'visible';
+    if (next) next.style.visibility = 'visible';
+    bar.innerHTML = lbUrls.map(function (url, i) {
+      var sep = url.indexOf('?') >= 0 ? '&' : '?';
+      var t = url + sep + 'w=120&auto=format&fit=crop&q=80';
+      return '<button type="button" class="img-lightbox-thumb' + (i === lbIdx ? ' is-active' : '') + '" data-lb-idx="' + i + '" aria-label="Photo ' + (i + 1) + '"><img src="' + t + '" alt=""></button>';
+    }).join('');
+  }
+
+  function showLbIndex(i) {
+    var imgEl = document.getElementById('img-lightbox-img');
+    if (!imgEl || !lbUrls.length) return;
+    lbIdx = (i + lbUrls.length) % lbUrls.length;
+    imgEl.src = hiResUrl(lbUrls[lbIdx]);
+    renderLbThumbs();
+  }
+
+  function closeLb() {
+    root.classList.remove('is-open');
+    root.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('lightbox-open');
+    var i = document.getElementById('img-lightbox-img');
+    if (i) i.removeAttribute('src');
+    lbUrls = [];
+    lbIdx = 0;
+    if (lbReturnFocus && typeof lbReturnFocus.focus === 'function') {
+      try { lbReturnFocus.focus(); } catch (err) { /* ignore */ }
+    }
+    lbReturnFocus = null;
+  }
+
+  function openLb(card) {
+    lbReturnFocus = document.activeElement;
+    var im = card.querySelector('.pcard-img-wrap .pcard-hero-img') || card.querySelector('.pcard-img-wrap img');
+    var title = card.querySelector('.pcard-name');
+    var sub = card.querySelector('.pcard-sub');
+    var mk = card.querySelector('.pcard-make');
+    var imgEl = document.getElementById('img-lightbox-img');
+    if (!im || !imgEl) return;
+    var enc = card.getAttribute('data-photos-enc');
+    try {
+      lbUrls = enc ? JSON.parse(decodeURIComponent(enc)) : [];
+    } catch (err2) {
+      lbUrls = [];
+    }
+    if (!lbUrls.length) lbUrls = [im.currentSrc || im.src];
+    lbIdx = 0;
+    var activeThumb = card.querySelector('.pcard-thumb.is-active');
+    if (activeThumb) {
+      var ix = parseInt(activeThumb.getAttribute('data-idx'), 10);
+      if (!isNaN(ix) && ix >= 0 && ix < lbUrls.length) lbIdx = ix;
+    }
+    imgEl.src = hiResUrl(lbUrls[lbIdx]);
+    imgEl.alt = im.alt || '';
+    var mkEl = document.getElementById('img-lightbox-make');
+    var tEl = document.getElementById('img-lightbox-title');
+    var sEl = document.getElementById('img-lightbox-sub');
+    if (mkEl) mkEl.textContent = mk ? mk.textContent : '';
+    if (tEl) tEl.textContent = title ? title.textContent : '';
+    if (sEl) sEl.textContent = sub ? sub.textContent : '';
+    renderLbThumbs();
+    root.classList.add('is-open');
+    root.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lightbox-open');
+    root.querySelector('.img-lightbox-close').focus();
+  }
+
+  root.addEventListener('click', function (e) {
+    if (e.target.getAttribute('data-close')) closeLb();
+    var tj = e.target.closest('[data-lb-idx]');
+    if (tj) {
+      var j = parseInt(tj.getAttribute('data-lb-idx'), 10);
+      if (!isNaN(j)) showLbIndex(j);
+    }
+  });
+
+  var prevBtn = document.getElementById('img-lightbox-prev');
+  var nextBtn = document.getElementById('img-lightbox-next');
+  if (prevBtn) prevBtn.addEventListener('click', function (e) { e.stopPropagation(); showLbIndex(lbIdx - 1); });
+  if (nextBtn) nextBtn.addEventListener('click', function (e) { e.stopPropagation(); showLbIndex(lbIdx + 1); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!root.classList.contains('is-open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (lbUrls.length > 1 && e.key === 'ArrowLeft') { e.preventDefault(); showLbIndex(lbIdx - 1); }
+    if (lbUrls.length > 1 && e.key === 'ArrowRight') { e.preventDefault(); showLbIndex(lbIdx + 1); }
+  });
+
+  document.addEventListener('click', function (e) {
+    var wrap = e.target.closest('.pcard-img-wrap');
+    if (!wrap || e.target.closest('button')) return;
+    var card = wrap.closest('.pcard');
+    if (card) openLb(card);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (e.target.closest('.btn-add')) return;
+    var wrap = e.target.closest('.pcard-img-wrap');
+    if (!wrap) return;
+    e.preventDefault();
+    var card = wrap.closest('.pcard');
+    if (card) openLb(card);
+  });
+}
+
+/* ─── PRODUCT CARD THUMB STRIP (swap hero) ───── */
+function initProductGalleryThumbs() {
+  if (window._veloxPcardThumbs) return;
+  window._veloxPcardThumbs = true;
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.pcard-thumb');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var card = btn.closest('.pcard');
+    if (!card) return;
+    var wrap = card.querySelector('.pcard-img-wrap');
+    var hero = wrap && wrap.querySelector('.pcard-hero-img');
+    var enc = card.getAttribute('data-photos-enc');
+    if (!hero || !enc) return;
+    var urls;
+    try {
+      urls = JSON.parse(decodeURIComponent(enc));
+    } catch (err) {
+      return;
+    }
+    var idx = parseInt(btn.getAttribute('data-idx'), 10);
+    if (isNaN(idx) || !urls[idx]) return;
+    hero.src = urls[idx];
+    card.querySelectorAll('.pcard-thumb').forEach(function (b, i) {
+      var on = i === idx;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.setAttribute('tabindex', on ? '0' : '-1');
+    });
+  });
+}
+
+/* ─── HOME HERO: BRAND-MATCHED PREVIEW ────────── */
+function initHeroBrandPreview() {
+  var img = document.getElementById('hero-car-img');
+  var cap = document.getElementById('hero-car-caption');
+  var tabs = document.querySelectorAll('.hero-brand-tab');
+  var tablist = document.getElementById('hero-brand-tabs');
+  if (!img || !tabs.length) return;
+
+  var order = ['audi', 'bmw', 'mercedes'];
+
+  /* Each URL is a different asset so tabs never show the wrong marque; cache-bust on user change avoids stale bitmaps. */
+  var shots = {
+    audi: {
+      src: 'images/audi-front-end-user.png',
+      alt: 'Audi front-end performance view',
+      cap: 'Audi — front-end performance view.'
+    },
+    bmw: {
+      src: 'images/bmw-front-end-user.png',
+      alt: 'BMW front-end performance view',
+      cap: 'BMW M3 G80 — front-end performance view.'
+    },
+    mercedes: {
+      src: 'images/mercedes-front-end-user.png',
+      alt: 'Mercedes-AMG front-end performance view',
+      cap: 'Mercedes-AMG — front-end performance view.'
+    }
+  };
+
+  function activate(brand, opts) {
+    var silent = opts && opts.initial;
+    var s = shots[brand];
+    if (!s) return;
+    img.src = silent ? s.src : s.src + (s.src.indexOf('?') >= 0 ? '&' : '?') + 'ix=' + Date.now();
+    img.alt = s.alt;
+    if (cap) cap.textContent = s.cap;
+    tabs.forEach(function(t) {
+      var on = t.getAttribute('data-brand') === brand;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('tabindex', on ? '0' : '-1');
+    });
+  }
+
+  tabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      activate(tab.getAttribute('data-brand'), null);
+      tab.focus();
+    });
+  });
+
+  if (tablist) {
+    tablist.addEventListener('keydown', function (e) {
+      var cur = document.querySelector('.hero-brand-tab.active');
+      if (!cur) return;
+      var i = order.indexOf(cur.getAttribute('data-brand'));
+      if (i === -1) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        activate(order[(i + 1) % order.length], null);
+        document.querySelector('.hero-brand-tab.active').focus();
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        activate(order[(i - 1 + order.length) % order.length], null);
+        document.querySelector('.hero-brand-tab.active').focus();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        activate(order[0], null);
+        document.querySelector('.hero-brand-tab.active').focus();
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        activate(order[order.length - 1], null);
+        document.querySelector('.hero-brand-tab.active').focus();
+      }
+    });
+  }
+
+  var start = document.querySelector('.hero-brand-tab.active');
+  activate(start ? start.getAttribute('data-brand') : 'bmw', { initial: true });
+}
+
+/* ─── CONTACT FORM ────────────────────────────── */
+function initContactForm() {
+  var form = document.getElementById('contact-form');
+  var note = document.getElementById('form-note');
+  if (!form) return;
+
+  var msgField = document.getElementById('message');
+  var cart = loadCart();
+  if (msgField && cart.length > 0 && !msgField.value) {
+    var lines = cart.map(function(item) {
+      var p = PRODUCTS.find(function(x){ return x.id === item.id; });
+      return p ? '• ' + p.name + ' (x' + item.qty + ') — $' + (p.price * item.qty).toLocaleString('en-US', {minimumFractionDigits:2}) : '';
+    }).filter(Boolean);
+    msgField.value = 'Order inquiry:\n' + lines.join('\n') + '\n\nTotal: $' + cartTotal().toLocaleString('en-US', {minimumFractionDigits:2}) + '\n\nMy car: ';
+  }
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      if (note) note.textContent = 'Please complete every field so we can confirm fitment and reply accurately.';
+      return;
+    }
+    if (note) { note.textContent = 'Message sent. We will reply within 24 hours.'; }
+    form.reset();
+  });
+}
+
+/* ─── TORQ — Velox On-Road Query · local routing + optional HTTPS proxy ───── */
+var ASSISTANT_PROXY_KEY = 'velox_assistant_proxy_url';
+
+function assistantLocalAnswer(q) {
+  var t = (q || '').toLowerCase();
+  if (!t.trim()) {
+    return 'Ask anything about Audi, BMW, or Mercedes upgrades — fitment, categories, or what to buy next. I can speak answers aloud if you turn voice on. For a written quote from a human, use Contact (we aim for under 24 hours).';
+  }
+  if (/fitment|vin|chassis|compatible|will it fit|wrong part|code|b9|g80|w205|w213|f30|8v|8y/.test(t)) {
+    return 'Fitment is everything here. Tell us year, trim, and chassis in Contact before you buy — we confirm against supplier notes so you do not get the wrong hardware. Meanwhile, filter the shop with brand pills so photos stay true to each marque.';
+  }
+  if (/price|cost|how much|shipping|deliver|tax|dut/.test(t)) {
+    return 'Every SKU shows a list price. Add to cart, then Checkout routes through Contact so we can quote shipping, duties if any, and lead time for your address.';
+  }
+  if (/return|refund|warranty|guarantee/.test(t)) {
+    return 'We stand behind verified suppliers. Start any issue from Contact with your order details and photos — we coordinate exchanges or refunds case by case.';
+  }
+  if (/audi/.test(t)) return 'Audi upgrades live at shop.html?make=audi — grilles, carbon, exhaust, downpipes, intakes, and wheels, each with its own photo set.';
+  if (/bmw|m3|m4|m2|g80|g82|g20|n55|s58/.test(t)) {
+    return 'BMW catalog: shop.html?make=bmw — from M3 Competition grilles through S58 intakes and F30 N55 exhaust paths. Use category pills to narrow the list.';
+  }
+  if (/mercedes|merc|amg|benz|c63|e63|a45|m177|m139/.test(t)) {
+    return 'Mercedes-AMG catalog: shop.html?make=mercedes — Panamericana grilles, M177 exhaust, M139 downpipes, and more, all photographed as Mercedes-only.';
+  }
+  if (/grille|grill|kidney|honeycomb|panamericana|radiator/.test(t)) {
+    return 'Front grilles: shop.html?cat=grille — pick Audi, BMW, or Mercedes first so you never see mixed-brand imagery.';
+  }
+  if (/carbon|fiber|fibre|spoiler|diffuser|mirror/.test(t)) return 'Carbon and aero: shop.html?cat=carbon — mirror caps, splitters, diffusers, and spoilers.';
+  if (/exhaust|cat-back|axle|tip|muffler/.test(t)) return 'Exhaust systems: shop.html?cat=exhaust — valved, titanium tips, and chassis-specific listings.';
+  if (/downpipe|catless|catted|dp/.test(t)) return 'Downpipes: shop.html?cat=downpipe — race-only items are labeled; always confirm emissions rules locally.';
+  if (/intake|filter|cold air|turbo inlet/.test(t)) return 'Intakes and filtration: shop.html?cat=intake — full systems and drop-in filters.';
+  if (/wheel|rim|forged|alloy/.test(t)) return 'Aftermarket wheels: shop.html?cat=wheel — forged alloy sets of four with sizing confirmed per chassis. For our Alcantara and carbon steering wheels, see shop.html?cat=steering.';
+  if (/3d|studio|orbit|preview|rotate/.test(t)) {
+    return 'Use the shop filters and product photos for how parts look on each chassis — open any card to browse its gallery or enlarge in the lightbox.';
+  }
+  if (/photo|image|picture|gallery/.test(t)) {
+    return 'Each product card has its own hero image plus unique alternates you can thumb through or open in the lightbox — we do not recycle the same photo across different SKUs.';
+  }
+  if (/steering|alcantara|steering wheel|sport wheel/.test(t)) {
+    return 'Steering wheels are our flagship category — Alcantara and carbon fibre sport wheels for Audi (B9), BMW (G-series), and Mercedes-AMG (W205/W213). Each listing confirms the exact chassis. Browse at shop.html?cat=steering or contact us to confirm fitment for your VIN.';
+  }
+  if (/hello|hi|hey|thanks|thank you|morning|evening/.test(t)) {
+    return 'Hey — TORQ here. I know Audi, BMW, and Mercedes aftermarket parts inside out, starting with our flagship Alcantara steering wheels. What chassis are you building on?';
+  }
+  return 'Euro Performance Haus specialises in aftermarket parts for Audi, BMW, and Mercedes — steering wheels, grilles, carbon fibre, exhausts, downpipes, intakes, and wheels. Browse at shop.html or use the filters. Describe your car in Contact for a tailored parts list within 24 hours.';
+}
+
+function torqEscapeHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function initSpindle() {
+  if (document.getElementById('spindle-root')) return;
+
+  var root = document.createElement('div');
+  root.id = 'spindle-root';
+  root.className = 'spindle-root';
+  root.setAttribute('aria-label', 'TORQ AI assistant');
+
+  root.innerHTML = ''
+    + '<button type="button" class="spindle-fab" id="spindle-fab" aria-expanded="false" aria-controls="spindle-panel" aria-label="Open TORQ assistant">'
+    + '<span class="spindle-fab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>'
+    + '<span>TORQ</span>'
+    + '</button>'
+    + '<div class="spindle-panel" id="spindle-panel" role="dialog" aria-modal="true" aria-labelledby="spindle-title" hidden>'
+    + '<div class="spindle-head">'
+    + '<div><h2 class="spindle-title" id="spindle-title">TORQ</h2><p class="spindle-tag">Parts assistant · optional voice</p></div>'
+    + '<button type="button" class="spindle-close" id="spindle-close" aria-label="Close TORQ"><span aria-hidden="true">&times;</span></button>'
+    + '</div>'
+    + '<div class="spindle-body">'
+    + '<div class="spindle-sheet-top">'
+    + '<p class="spindle-intro">Ask about fitment or parts — browse the <a href="shop.html">shop</a>. Human quotes: <a href="contact.html">Contact</a>.</p>'
+    + '<nav class="spindle-links" aria-label="Quick links">'
+    + '<a class="spindle-chip" href="shop.html?make=audi">Audi</a>'
+    + '<a class="spindle-chip" href="shop.html?make=bmw">BMW</a>'
+    + '<a class="spindle-chip" href="shop.html?make=mercedes">Mercedes</a>'
+    + '<a class="spindle-chip" href="shop.html#catalog-filters">All parts</a>'
+    + '<a class="spindle-chip" href="contact.html">Contact</a>'
+    + '</nav>'
+    + '</div>'
+    + '<div class="spindle-thread" id="spindle-thread" role="log" aria-relevant="additions" aria-live="polite" tabindex="-1"></div>'
+    + '<div class="spindle-composer">'
+    + '<div class="spindle-voice-row">'
+    + '<label><input type="checkbox" id="spindle-tts" checked> Speak replies</label>'
+    + '<button type="button" class="spindle-mic" id="spindle-mic" aria-pressed="false" title="Tap to speak">'
+    + '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0014 0"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>'
+    + ' Voice</button>'
+    + '</div>'
+    + '<form class="spindle-form" id="spindle-form" action="#" autocomplete="off">'
+    + '<label class="spindle-sr-only" for="spindle-input">Ask TORQ</label>'
+    + '<input type="text" id="spindle-input" maxlength="400" placeholder="e.g. Best steering wheel for G80 M3?" enterkeyhint="send">'
+    + '<button type="submit" class="btn sm primary" id="spindle-submit">Send</button>'
+    + '</form>'
+    + '<details class="spindle-proxy"><summary>Advanced · live AI proxy URL</summary>'
+    + '<p class="spindle-proxy-hint">Optional Cloudflare Worker: <code>POST {"question":"…"}</code> → <code>{"answer":"…"}</code>. Saved in this browser only.</p>'
+    + '<input type="url" id="spindle-proxy-url" placeholder="https://your-worker.example/chat" autocomplete="off">'
+    + '</details>'
+    + '</div>'
+    + '</div>'
+    + '</div>';
+
+  document.body.appendChild(root);
+
+  var fab = document.getElementById('spindle-fab');
+  var panel = document.getElementById('spindle-panel');
+  var closeBtn = document.getElementById('spindle-close');
+  var form = document.getElementById('spindle-form');
+  var input = document.getElementById('spindle-input');
+  var thread = document.getElementById('spindle-thread');
+  var ttsCb = document.getElementById('spindle-tts');
+  var micBtn = document.getElementById('spindle-mic');
+  var proxyInput = document.getElementById('spindle-proxy-url');
+  var submitBtn = document.getElementById('spindle-submit');
+
+  try {
+    if (proxyInput) proxyInput.value = localStorage.getItem(ASSISTANT_PROXY_KEY) || '';
+  } catch (err) { /* ignore */ }
+
+  function speak(text) {
+    if (!ttsCb || !ttsCb.checked || !text) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.rate = 1;
+      window.speechSynthesis.speak(u);
+    } catch (err) { /* ignore */ }
+  }
+
+  function scrollThreadToEnd() {
+    if (!thread) return;
+    thread.scrollTop = thread.scrollHeight;
+  }
+
+  function removeTyping() {
+    var t = document.getElementById('spindle-typing');
+    if (t) t.remove();
+  }
+
+  function appendUserBubble(text) {
+    if (!thread) return;
+    thread.insertAdjacentHTML('beforeend', ''
+      + '<div class="spindle-msg spindle-msg--user">'
+      + '<span class="spindle-msg-label">You</span>'
+      + '<div class="spindle-msg-body">' + torqEscapeHtml(text) + '</div>'
+      + '</div>');
+    scrollThreadToEnd();
+  }
+
+  function appendAssistantBubble(text, doSpeak) {
+    if (!thread) return;
+    removeTyping();
+    thread.insertAdjacentHTML('beforeend', ''
+      + '<div class="spindle-msg spindle-msg--assistant">'
+      + '<span class="spindle-msg-label">TORQ</span>'
+      + '<div class="spindle-msg-body">' + torqEscapeHtml(text) + '</div>'
+      + '</div>');
+    scrollThreadToEnd();
+    if (doSpeak !== false) speak(text);
+  }
+
+  function showTyping() {
+    if (!thread) return;
+    removeTyping();
+    thread.insertAdjacentHTML('beforeend', ''
+      + '<div class="spindle-msg spindle-msg--typing" id="spindle-typing" aria-busy="true">'
+      + '<span class="spindle-msg-label">TORQ</span>'
+      + '<div class="spindle-typing-dots" aria-hidden="true"><span></span><span></span><span></span></div>'
+      + '</div>');
+    scrollThreadToEnd();
+  }
+
+  function openSpindle() {
+    root.classList.add('is-open');
+    panel.hidden = false;
+    fab.setAttribute('aria-expanded', 'true');
+    fab.setAttribute('aria-label', 'Close TORQ');
+    setTimeout(function () {
+      if (input) input.focus();
+      scrollThreadToEnd();
+    }, 50);
+  }
+
+  function closeSpindle() {
+    root.classList.remove('is-open');
+    panel.hidden = true;
+    fab.setAttribute('aria-expanded', 'false');
+    fab.setAttribute('aria-label', 'Open TORQ');
+    try { window.speechSynthesis.cancel(); } catch (err) { /* ignore */ }
+    if (fab) fab.focus();
+  }
+
+  function toggleSpindle() {
+    if (root.classList.contains('is-open')) closeSpindle();
+    else openSpindle();
+  }
+
+  if (fab) fab.addEventListener('click', function (e) {
+    e.stopPropagation();
+    toggleSpindle();
+  });
+  if (closeBtn) closeBtn.addEventListener('click', closeSpindle);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!root.classList.contains('is-open')) return;
+    closeSpindle();
+  });
+
+  if (proxyInput) {
+    proxyInput.addEventListener('change', function () {
+      try {
+        localStorage.setItem(ASSISTANT_PROXY_KEY, proxyInput.value.trim());
+      } catch (err) { /* ignore */ }
+    });
+  }
+
+  var rec = null;
+  if (micBtn && (window.SpeechRecognition || window.webkitSpeechRecognition)) {
+    rec = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    rec.lang = 'en-US';
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    rec.onresult = function (ev) {
+      var t = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
+      if (input && t) {
+        input.value = t;
+        setTimeout(function () { runAssistant(t); }, 120);
+      }
+      micBtn.classList.remove('is-listening');
+      micBtn.setAttribute('aria-pressed', 'false');
+    };
+    rec.onerror = function () {
+      micBtn.classList.remove('is-listening');
+      micBtn.setAttribute('aria-pressed', 'false');
+    };
+    rec.onend = function () {
+      micBtn.classList.remove('is-listening');
+      micBtn.setAttribute('aria-pressed', 'false');
+    };
+    micBtn.addEventListener('click', function () {
+      try {
+        if (micBtn.classList.contains('is-listening')) {
+          rec.stop();
+          return;
+        }
+        micBtn.classList.add('is-listening');
+        micBtn.setAttribute('aria-pressed', 'true');
+        rec.start();
+      } catch (err) {
+        micBtn.classList.remove('is-listening');
+      }
+    });
+  } else if (micBtn) {
+    micBtn.disabled = true;
+    micBtn.title = 'Voice input not supported in this browser';
+  }
+
+  function runAssistant(q) {
+    var question = (q || '').trim();
+    if (!question) return;
+
+    appendUserBubble(question);
+    if (input) input.value = '';
+
+    var proxy = proxyInput ? proxyInput.value.trim() : '';
+    if (proxy && /^https:\/\//i.test(proxy)) {
+      if (submitBtn) submitBtn.disabled = true;
+      showTyping();
+      fetch(proxy, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ question: question })
+      })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function (data) {
+          var ans = (data && (data.answer || data.reply || data.text || data.message)) || '';
+          if (!ans) throw new Error('Empty answer');
+          appendAssistantBubble(String(ans), true);
+        })
+        .catch(function () {
+          appendAssistantBubble(assistantLocalAnswer(question) + ' (Live proxy unavailable — answered locally.)', true);
+        })
+        .finally(function () {
+          if (submitBtn) submitBtn.disabled = false;
+        });
+      return;
+    }
+    appendAssistantBubble(assistantLocalAnswer(question), true);
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      runAssistant(input ? input.value : '');
+    });
+  }
+}
+
+/* ─── INIT ────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', function() {
+  initCart();
+  initMobileNav();
+  initFilters();
+  renderFeatured();
+  ensureImgLightbox();
+  initHeroBrandPreview();
+  initContactForm();
+  initSpindle();
+  initProductGalleryThumbs();
+});
+
+</script>
+<script>
+(function () {
+  function endpoint() {
+    var w = window.VELOX_STRIPE_CHECKOUT_URL;
+    if (typeof w === 'string' && w.trim()) return w.trim();
+    var meta = document.querySelector('meta[name="velox-stripe-checkout"]');
+    if (meta && meta.content && meta.content.trim()) return meta.content.trim();
+    return '/stripe/checkout';
+  }
+  async function runCheckout(e) {
+    e.preventDefault();
+    var btn = e.currentTarget;
+    if (!window.loadCart || !window.showToast) return;
+    var cart = window.loadCart();
+    if (!Array.isArray(cart) || !cart.length) {
+      window.showToast('Your cart is empty');
+      return;
+    }
+    var old = btn.textContent;
+    btn.setAttribute('aria-disabled', 'true');
+    btn.style.pointerEvents = 'none';
+    btn.textContent = 'Redirecting…';
+    var base = window.location.origin + window.location.pathname.replace(/\/[^\/]*$/, '/');
+    try {
+      var res = await fetch(endpoint(), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          items: cart.map(function (item) { return { id: item.id, qty: item.qty }; }),
+          success_url: base + 'contact.html?checkout=success',
+          cancel_url: base + 'shop.html?checkout=cancelled'
+        })
+      });
+      var data = await res.json().catch(function () { return {}; });
+      if (!res.ok || !data.url) {
+        throw new Error((data && data.error) || 'Checkout failed. Please try again.');
+      }
+      window.location.href = data.url;
+    } catch (err) {
+      window.showToast(err && err.message ? err.message : 'Checkout failed. Please try again.');
+      btn.textContent = old;
+      btn.style.pointerEvents = '';
+      btn.removeAttribute('aria-disabled');
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.querySelector('.cart-checkout-btn');
+    if (btn && !btn.dataset.checkoutBound) {
+      btn.dataset.checkoutBound = '1';
+      btn.addEventListener('click', runCheckout);
+    }
+  });
+})();
+</script>
+</body>
+</html>
