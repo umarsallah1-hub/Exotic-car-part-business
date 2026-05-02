@@ -1,6 +1,6 @@
 // Product image lightbox: open from any .pcard, navigate, close.
 // Single instance, lazily mounted.
-import { $ } from '../core/dom.js';
+import { $, delegate } from '../core/dom.js';
 
 const HOST_PARAMS = {
     'images.unsplash.com': { w: '1600', auto: 'format', fit: 'max', q: '88' },
@@ -79,17 +79,14 @@ class Lightbox {
             if (this.urls.length > 1 && e.key === 'ArrowRight') { e.preventDefault(); this.show(this.idx + 1); }
         });
 
-        document.addEventListener('click', (e) => {
-            const wrap = e.target.closest('.pcard-img-wrap');
-            if (!wrap || e.target.closest('button')) return;
+        delegate('click', '.pcard-img-wrap', (e, wrap) => {
+            if (e.target.closest('button')) return;
             this.openFromCard(wrap.closest('.pcard'));
         });
 
-        document.addEventListener('keydown', (e) => {
+        delegate('keydown', '.pcard-img-wrap', (e, wrap) => {
             if (e.key !== 'Enter' && e.key !== ' ') return;
             if (e.target.closest('.btn-add')) return;
-            const wrap = e.target.closest('.pcard-img-wrap');
-            if (!wrap) return;
             e.preventDefault();
             this.openFromCard(wrap.closest('.pcard'));
         });

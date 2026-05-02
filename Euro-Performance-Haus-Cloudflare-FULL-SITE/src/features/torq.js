@@ -224,7 +224,7 @@ class Torq {
         return String(ans);
     }
 
-    run(raw) {
+    async run(raw) {
         const question = (raw || '').trim();
         if (!question) return;
 
@@ -235,12 +235,17 @@ class Torq {
         if (proxy && /^https:\/\//i.test(proxy)) {
             if (this.submit) this.submit.disabled = true;
             this._showTyping();
-            this._askProxy(proxy, question)
-                .then((ans) => this._appendAssistant(ans))
-                .catch(() => this._appendAssistant(`${localAnswer(question)} (Live proxy unavailable — answered locally.)`))
-                .finally(() => { if (this.submit) this.submit.disabled = false; });
+            try {
+                const ans = await this._askProxy(proxy, question);
+                this._appendAssistant(ans);
+            } catch {
+                this._appendAssistant(`${localAnswer(question)} (Live proxy unavailable — answered locally.)`);
+            } finally {
+                if (this.submit) this.submit.disabled = false;
+            }
             return;
         }
+
         this._appendAssistant(localAnswer(question));
     }
 }

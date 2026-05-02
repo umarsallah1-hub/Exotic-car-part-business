@@ -20,7 +20,7 @@ async function start(btn) {
 
     if (btn) { btn.disabled = true; btn.textContent = 'Redirecting…'; }
 
-    const base = globalThis.location.origin + globalThis.location.pathname.replace(/\/[^/]*$/, '/');
+    const base = new URL('.', globalThis.location.href).toString();
     const payload = {
         items: list.map(({ id, qty }) => ({ id, qty })),
         success_url: `${base}contact.html?checkout=success`,

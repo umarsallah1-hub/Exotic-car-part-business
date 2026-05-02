@@ -1,6 +1,6 @@
 // Product cards + grid rendering + filter pills + featured rail.
 import { PRODUCTS, productPhotoUrls, makeName } from '../data/products.js';
-import { $, $$, fmtUSD, escapeHtml } from '../core/dom.js';
+import { $, $$, delegate, fmtUSD, escapeHtml } from '../core/dom.js';
 
 const BADGE_LABEL = { bestseller: 'BEST SELLER', instock: 'In stock', hot: 'High demand' };
 const BADGE_CLASS = { bestseller: 'badge-bestseller', instock: 'badge-instock', hot: 'badge-hot' };
@@ -165,33 +165,49 @@ function updateShopChrome(make, cat) {
     );
 }
 
+function updateFilterUrl(make, cat) {
+    const url = new URL(globalThis.location.href);
+    url.search = '';
+    if (make && make !== 'all') url.searchParams.set('make', make);
+    if (cat && cat !== 'all') url.searchParams.set('cat', cat);
+    history.replaceState(null, '', url);
+}
+
 export function initFilters() {
     const pills = $$('.fpill');
     if (!pills.length) return;
 
     const params = new URLSearchParams(globalThis.location.search);
-    let make = params.get('make') || 'all';
-    let cat = params.get('cat') || 'all';
+    const state = {
+        make: params.get('make') || 'all',
+        cat: params.get('cat') || 'all',
+    };
 
     const syncPills = () => {
         pills.forEach((pill) => {
-            if (pill.dataset.make !== undefined) pill.classList.toggle('active', pill.dataset.make === make);
-            if (pill.dataset.cat !== undefined) pill.classList.toggle('active', pill.dataset.cat === cat);
+            if (pill.dataset.make !== undefined) pill.classList.toggle('active', pill.dataset.make === state.make);
+            if (pill.dataset.cat !== undefined) pill.classList.toggle('active', pill.dataset.cat === state.cat);
         });
     };
 
-    syncPills();
-    renderGrid(make, cat);
-    updateShopChrome(make, cat);
+    const setState = ({ make = state.make, cat = state.cat } = {}) => {
+        state.make = make;
+        state.cat = cat;
+        syncPills();
+        renderGrid(state.make, state.cat);
+        updateShopChrome(state.make, state.cat);
+        updateFilterUrl(state.make, state.cat);
+    };
 
-    pills.forEach((pill) => {
-        pill.addEventListener('click', () => {
-            if (pill.dataset.make !== undefined) make = pill.dataset.make;
-            if (pill.dataset.cat !== undefined) cat = pill.dataset.cat;
-            syncPills();
-            renderGrid(make, cat);
-            updateShopChrome(make, cat);
-        });
+    syncPills();
+    renderGrid(state.make, state.cat);
+    updateShopChrome(state.make, state.cat);
+    updateFilterUrl(state.make, state.cat);
+
+    delegate('click', '.fpill', (e, pill) => {
+        e.preventDefault();
+        const { make = state.make, cat = state.cat } = pill.dataset;
+        setState({ make, cat });
     });
 
     if (globalThis.location.hash === '#catalog-filters') {
@@ -202,11 +218,8 @@ export function initFilters() {
 
 // In-card thumbnail strip — swaps the hero image when clicked.
 export function initThumbStrip() {
-    document.addEventListener('click', (e) => {
-        const btn = e.target.closest('.pcard-thumb');
-        if (!btn) return;
+    delegate('click', '.pcard-thumb', (e, btn) => {
         e.preventDefault();
-        e.stopPropagation();
         const card = btn.closest('.pcard');
         const wrap = card?.querySelector('.pcard-img-wrap');
         const hero = wrap?.querySelector('.pcard-hero-img');

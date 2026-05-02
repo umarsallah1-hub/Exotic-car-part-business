@@ -1,7 +1,7 @@
 // Cart drawer: renders items, opens/closes drawer, syncs badge.
 import * as Cart from '../core/cart.js';
 import { findProduct } from '../data/products.js';
-import { $, $$, fmtUSD, escapeHtml } from '../core/dom.js';
+import { $, $$, delegate, fmtUSD, escapeHtml } from '../core/dom.js';
 import { showToast } from './toast.js';
 
 const SEL = {
@@ -48,6 +48,21 @@ const itemHtml = (item) => {
   </div>`;
 };
 
+function renderEmpty(body, foot) {
+    body.innerHTML = emptyHtml();
+    if (foot) foot.style.display = 'none';
+}
+
+function renderItems(body, list) {
+    body.innerHTML = list.map(itemHtml).join('');
+}
+
+function renderFooter(foot, totalEl) {
+    if (!foot) return;
+    foot.style.display = '';
+    if (totalEl) totalEl.textContent = `$${fmtUSD(Cart.total())}`;
+}
+
 function render() {
     const body = $(SEL.body);
     const foot = $(SEL.foot);
@@ -56,15 +71,12 @@ function render() {
 
     const list = Cart.items();
     if (!list.length) {
-        body.innerHTML = emptyHtml();
-        if (foot) foot.style.display = 'none';
+        renderEmpty(body, foot);
         return;
     }
-    body.innerHTML = list.map(itemHtml).join('');
-    if (foot) {
-        foot.style.display = '';
-        if (totalEl) totalEl.textContent = `$${fmtUSD(Cart.total())}`;
-    }
+
+    renderItems(body, list);
+    renderFooter(foot, totalEl);
 }
 
 function syncBadge() {
@@ -108,24 +120,19 @@ export function init() {
     Cart.subscribe(() => { syncBadge(); render(); });
 
     // Add-to-cart buttons (delegated, anywhere on page)
-    document.addEventListener('click', (e) => {
-        const btn = e.target.closest('.btn-add[data-cart-id]');
-        if (!btn) return;
+    delegate('click', '.btn-add[data-cart-id]', (e, btn) => {
         e.preventDefault();
-        e.stopPropagation();
         const id = btn.dataset.cartId;
         if (id) addToCart(id);
     });
 
     // Drawer-internal qty/remove buttons (delegated; no inline onclick)
-    document.addEventListener('click', (e) => {
-        const q = e.target.closest('[data-cart-qty]');
-        if (q) {
-            Cart.changeQty(q.dataset.cartQty, Number(q.dataset.delta) || 0);
-            return;
-        }
-        const r = e.target.closest('[data-cart-remove]');
-        if (r) Cart.remove(r.dataset.cartRemove);
+    delegate('click', '[data-cart-qty]', (_, btn) => {
+        Cart.changeQty(btn.dataset.cartQty, Number(btn.dataset.delta) || 0);
+    });
+
+    delegate('click', '[data-cart-remove]', (_, btn) => {
+        Cart.remove(btn.dataset.cartRemove);
     });
 
     // Open/close

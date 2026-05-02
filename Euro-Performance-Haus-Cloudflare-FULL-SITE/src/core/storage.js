@@ -1,20 +1,38 @@
-export function readJSON(key, fallback) {
+function safeStorage(fn, fallback) {
     try {
-        const raw = localStorage.getItem(key);
-        return raw == null ? fallback : JSON.parse(raw);
+        return fn();
     } catch {
         return fallback;
     }
 }
 
+export function readJSON(key, fallback) {
+    return safeStorage(() => {
+        const raw = localStorage.getItem(key);
+        return raw == null ? fallback : JSON.parse(raw);
+    }, fallback);
+}
+
+function safeStorageAction(fn) {
+    try {
+        fn();
+    } catch {
+        // ignore quota/private mode errors
+    }
+}
+
 export function writeJSON(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* quota / private mode */ }
+    safeStorageAction(() => {
+        localStorage.setItem(key, JSON.stringify(value));
+    });
 }
 
 export function readString(key, fallback = '') {
-    try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; }
+    return safeStorage(() => localStorage.getItem(key) ?? fallback, fallback);
 }
 
 export function writeString(key, value) {
-    try { localStorage.setItem(key, value); } catch { /* ignore */ }
+    safeStorageAction(() => {
+        localStorage.setItem(key, value);
+    });
 }

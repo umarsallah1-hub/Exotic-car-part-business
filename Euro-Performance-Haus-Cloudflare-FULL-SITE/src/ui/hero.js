@@ -32,7 +32,11 @@ export function init() {
         const s = SHOTS[brand];
         if (!s) return;
         // Cache-bust on user change so swapped bitmaps don't go stale.
-        img.src = opts.initial ? s.src : `${s.src}${s.src.includes('?') ? '&' : '?'}ix=${Date.now()}`;
+        let src = s.src;
+        if (!opts.initial) {
+            src += `${s.src.includes('?') ? '&' : '?'}ix=${Date.now()}`;
+        }
+        img.src = src;
         img.alt = s.alt;
         if (cap) cap.textContent = s.cap;
         tabs.forEach((t) => {
@@ -50,6 +54,15 @@ export function init() {
         });
     });
 
+    const KEY_MOVES = {
+        ArrowRight: (i) => (i + 1) % ORDER.length,
+        ArrowDown: (i) => (i + 1) % ORDER.length,
+        ArrowLeft: (i) => (i - 1 + ORDER.length) % ORDER.length,
+        ArrowUp: (i) => (i - 1 + ORDER.length) % ORDER.length,
+        Home: () => 0,
+        End: () => ORDER.length - 1,
+    };
+
     if (tablist) {
         tablist.addEventListener('keydown', (e) => {
             const cur = $('.hero-brand-tab.active');
@@ -57,18 +70,10 @@ export function init() {
             const i = ORDER.indexOf(cur.dataset.brand);
             if (i === -1) return;
 
-            const moves = {
-                ArrowRight: (i + 1) % ORDER.length,
-                ArrowDown: (i + 1) % ORDER.length,
-                ArrowLeft: (i - 1 + ORDER.length) % ORDER.length,
-                ArrowUp: (i - 1 + ORDER.length) % ORDER.length,
-                Home: 0,
-                End: ORDER.length - 1,
-            };
-            const next = moves[e.key];
-            if (next == null) return;
+            const nextFn = KEY_MOVES[e.key];
+            if (!nextFn) return;
             e.preventDefault();
-            activate(ORDER[next]);
+            activate(ORDER[nextFn(i)]);
             $('.hero-brand-tab.active')?.focus();
         });
     }
